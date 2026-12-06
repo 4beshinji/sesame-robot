@@ -30,6 +30,16 @@ inkscape distro-v3.2/kicad/render/x.svg --export-type=png --export-filename=dist
 # Places where a stitching via fits between top and bottom fills of a net
 tools/kicad-docker python3 tools/find_via_sites.py distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb D1.2 GND 0.6
 
+# Where a footprint fits (pads clear of other copper, courtyards apart), nearest to a pad
+tools/kicad-docker python3 tools/find_space.py BOARD R9 163 94 172 102 --near U7.2
+
+# V3.2 buck re-layout, from the step-1 board (commit 808c529) to the current one
+tools/kicad-docker python3 distro-v3.2/scripts/buck_relayout.py IN.kicad_pcb distro-v3.2/kicad/work.kicad_pcb
+distro-v3.2/scripts/route_buck.sh distro-v3.2/kicad/work.kicad_pcb distro-v3.2/kicad/routed.kicad_pcb   # ~10 min
+
+# Input ripple of U2, V3.1 against V3.2 (ngspice in the container)
+python3 -I distro-v3.2/sim/buck_input.py
+
 # Look at copper: export SVG, then convert to PNG on the host with inkscape and read it
 tools/kicad-docker kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
   --layers F.Cu,Edge.Cuts -o distro-v3.2/kicad/render/top.svg distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb
@@ -45,5 +55,9 @@ Notes:
 - After every change: DRC to `drc-current.json`, `drc_diff.py` against the baseline, and
   `net_islands.py ALL --ref`. A change is good when the pad map is unchanged, no net is
   split and DRC shows no new items.
+- `bridge_net.py` options: `--to REF.PAD` target group, `--from-pad` start at that pad
+  only (not at copper already joined to it), `--avoid X0 Y0 X1 Y1 F|B|FB` keep-out box
+  (repeatable), `--solid-priority` (zones below it are pours that refill, not
+  obstacles). It keeps clearance, hole clearance, hole-to-hole and edge rules.
 - Circuit simulation: `ngspice` is in the container (`tools/kicad-docker ngspice -b deck.cir`).
   It checks part values (caps, buck loop), not layout.

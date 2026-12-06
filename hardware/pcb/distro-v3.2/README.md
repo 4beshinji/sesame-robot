@@ -7,8 +7,11 @@ can run headless (DRC, zone fill, Gerber export, Python API).
 - `kicad/sesame-distro-v3.2.kicad_pcb`: the board, imported from
   `../distro-v3.1/PCB_PCB_Sesame-Distro-Board-V3.1.json`, with JLCPCB 2-layer
   design rules set in `kicad/sesame-distro-v3.2.kicad_pro`.
-- `kicad/drc-baseline.json`: DRC of the unchanged import (1089 violations, most
-  of them silkscreen and via size).
+- `kicad/drc-baseline.json`: DRC of the unchanged import (1090 items, most of
+  them silkscreen and via size). `kicad/drc-current.json`: DRC of the board now.
+- `scripts/`: the edits to the V3.1 board as scripts, so they can be read, rerun
+  and changed (see "Buck stage re-layout" below).
+- `sim/`: ngspice model of U2's input network, V3.1 against V3.2.
 - There is no KiCad schematic yet: `kicad-cli` cannot import EasyEDA schematics,
   so the netlist lives on the board pads. Use `../distro-v3.1/SCH_*.json` and its
   PNG as the reference schematic.
@@ -29,14 +32,66 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 
 | # | Problem | Status | Evidence |
 |---|---|---|---|
-| 1 | GND island with no via: D1.2 (buck catch diode), C19.2, C_MUX1.1, R12.1 are cut off from GND | patched: via at (156.5, 101.0), 0.4 mm bottom track to a via at (162.3, 107.0) in the main GND; all nets whole, no new DRC items. A proper fix comes with #7 | `tools/net_islands.py` shows two GND groups; the bottom layer under the island is all signal traces, so a single stitching via does not fit. Needs local rerouting. See [issue #77](https://github.com/dorianborian/sesame-robot/issues/77) |
+| 1 | GND island with no via: D1.2 (buck catch diode), C19.2, C_MUX1.1, R12.1 are cut off from GND | fixed by the buck re-layout (#7): D1.2 now sits in the hot-loop GND zone with C20 and U2, stitched to the bottom pour | `tools/net_islands.py` shows two GND groups; the bottom layer under the island is all signal traces, so a single stitching via does not fit. Needs local rerouting. See [issue #77](https://github.com/dorianborian/sesame-robot/issues/77) |
 | 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | confirmed (BOM + pad nets) | Change to 25 V or higher parts |
 | 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | confirmed (DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width) | Resize all to 0.3/0.5 minimum and clear the new clearance errors |
 | 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | confirmed (DRC) | |
 | 5 | Silkscreen overlaps copper and other silk (≈400 items) | cosmetic | Clean up last |
-| 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | found, to fix | Add a local 10 µF/25 V + 100 nF next to U2 pins 2/9 and give D1.2 a short, wide ground path to it |
+| 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
+| 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
+| 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
 | 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | to check | |
 
 ## Tools
 
 See `../CLAUDE.md` for the commands.
+
+## Buck stage re-layout (#1, #7, #8, #9)
+
+Made by two scripts, run in order on the step-1 board (see `../CLAUDE.md`):
+
+1. `scripts/buck_relayout.py`: rips up the buck copper and the traces in its way,
+   moves parts, adds C20, the zones, fixed short traces and vias.
+2. `scripts/route_buck.sh`: routes what is left open with `tools/bridge_net.py`
+   (signals keep off the bottom layer under the buck), draws the IO45 crossing
+   (`scripts/io45_crossing.py`), and rejoins any GND or 5V_SERVO piece the
+   signal routes cut off.
+
+What changed:
+
+- U2 turned 180°: VIN (pin 2) and BOOT face the input side, PH (pin 8) faces L1.
+- **C20, 10 µF 25 V X5R 0805 (new part; candidate Samsung CL21A106KAYNNNE)** next
+  to U2 pin 2. Hot loop C20 → U2 → D1 on a top-layer GND zone, 5 stitching vias
+  to the bottom pour, 6 thermal vias in U2's pad. VSYS and PH are zones too.
+- L1 1.3 mm lower; R12, R2 (divider) and C6, C19, R14 (compensation) under U2
+  pins 5 to 7, their GND taken from pin 7. R2 senses 5 V at L1 instead of at the
+  servo header. R9 moved next to U7.
+- VBAT_RAW: H3 to Q_BAT direct, 0.8 mm, one 0.8/0.4 via.
+- 5V_SERVO: L1 to C1 and to the headers at 0.6 mm; the old 0.5 mm trunk is kept
+  as a second feed from L1.
+- Rerouted because they were in the way: 3V3, IO9, IO45, IO47, SS (U2_4), U7_2.
+
+Checks:
+
+- `tools/net_islands.py ALL --ref`: no net split; the only pad change against
+  V3.1 is the new C20 (VSYS, GND).
+- DRC: 1090 → 936. No new clearance or short. New items are courtyard overlaps
+  (7 → 19: the small parts around U2 sit closer than their courtyards, the pads
+  pass the clearance rule) and 2 starved thermals to the low-priority GND pour on
+  pads that are already joined by tracks.
+- `sim/buck_input.py` (ngspice, estimated parasitics, 3 A load, 570 kHz):
+
+  | Input | V3.1 VIN ripple | V3.2 VIN ripple |
+  |---|---|---|
+  | 12 V (USB-PD) | 2.79 V p-p, min 10.44 V | 0.49 V p-p, min 11.67 V |
+  | 7.4 V (2S battery) | 3.05 V p-p, min 5.65 V | 0.62 V p-p, min 6.96 V |
+
+  C20 carries about 1.2 A RMS at 12 V; C12/C13 drop from 0.85 A to 0.27 A.
+
+Left as it was (for later steps or a later pass):
+
+- The V3.1 3V3 and VBUS tracks still cross the bottom GND pour under the hot loop
+  (x ≈ 155 to 156).
+- IO47 now has 4 vias around the buck; IO45 crosses under the battery via with
+  0.13 mm track and about 0.13 mm clearance on each side.
+- Hole-clearance, via-size and edge items of the V3.1 small vias: step 2 (#3, #4).

@@ -30,12 +30,19 @@ def main():
     ap.add_argument("board")
     ap.add_argument("pad")
     ap.add_argument("out")
-    ap.add_argument("--net", default="GND")
+    ap.add_argument("--net", default=None, help="net to route (default: the net of PAD)")
+    ap.add_argument("--to", default=None, help="REF.PAD whose group is the target (default: largest other group)")
     ap.add_argument("--width", type=float, default=0.3)
     ap.add_argument("--via", type=float, nargs=2, default=(0.6, 0.3))
     ap.add_argument("--margin", type=float, default=6.0)
     ap.add_argument("--grid", type=float, default=0.05)
     ap.add_argument("--via-cost", type=float, default=1.5, help="mm of track one via is worth")
+    ap.add_argument("--solid-priority", type=int, default=100,
+                    help="other-net zones with at least this priority are obstacles; lower ones are pours")
+    ap.add_argument("--avoid", nargs=5, action="append", default=[], metavar=("X0", "Y0", "X1", "Y1", "LAYER"),
+                    help="keep new copper out of this box (mm) on layer F, B or FB; repeatable")
+    ap.add_argument("--from-pad", action="store_true",
+                    help="start from PAD's own copper only, not from everything already joined to it")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -48,10 +55,28 @@ def main():
     hole2hole = ds.m_HoleToHoleMin + mm(0.02)
     tw, vd, vdrill = mm(a.width), mm(a.via[0]), mm(a.via[1])
 
+    if a.net is None:
+        ref, num = a.pad.split(".")
+        fpx = next(f for f in board.GetFootprints() if f.GetReference() == ref)
+        a.net = next(p for p in fpx.Pads() if p.GetNumber() == num).GetNetname()
     groups, geom = net_groups(board, a.net, with_geometry=True)
     start = next(g for g in groups if a.pad in g)
-    main_group = next(g for g in groups if a.pad not in g)
-    start_shapes = [s for k in start for s in geom.get(k, [])]
+    if a.to:
+        main_group = next(g for g in groups if a.to in g)
+        if main_group is start:
+            print(f"{a.pad} and {a.to} are already connected")
+            if not a.dry_run:
+                pcbnew.SaveBoard(a.out, board)
+            return
+    else:
+        others_g = [g for g in groups if a.pad not in g]
+        if not others_g:
+            print(f"{a.net} is already in one piece")
+            if not a.dry_run:
+                pcbnew.SaveBoard(a.out, board)
+            return
+        main_group = others_g[0]
+    start_shapes = [s for k in (start if not a.from_pad else [a.pad]) for s in geom.get(k, [])]
     goal_shapes = [s for k in main_group for s in geom.get(k, [])]
 
     # search window: around the start group, grown by margin
@@ -79,7 +104,7 @@ def main():
             if p.HasHole():
                 drills.append((p.GetPosition(), max(p.GetDrillSize().x, p.GetDrillSize().y)))
             if p.GetNetname() == a.net:
-                if not p.HasHole():
+                if not p.HasHole() and p.GetNumber():
                     for l in COPPER:
                         if p.IsOnLayer(l):
                             smd_pads.append(p.GetEffectiveShape(l))
@@ -89,6 +114,10 @@ def main():
                     others[l].append(p.GetEffectiveShape(l))
     for z in board.Zones():
         if z.GetNetname() == a.net or z.GetIsRuleArea():
+            continue
+        # Pours below --solid-priority are refilled around the new copper, so they
+        # are not obstacles; higher-priority zones are fixed copper (power planes).
+        if z.GetAssignedPriority() < a.solid_priority:
             continue
         for l in COPPER:
             if z.IsOnLayer(l):
@@ -117,16 +146,31 @@ def main():
             best = min(best, math.hypot(c.x - px - t * dx, c.y - py - t * dy))
         return best
 
+    hole_clr = ds.m_HoleClearance + mm(0.02)
+    avoid = []
+    for x0_, y0_, x1_, y1_, lay in a.avoid:
+        for l, ch in ((pcbnew.F_Cu, "F"), (pcbnew.B_Cu, "B")):
+            if ch in lay.upper():
+                avoid.append((l, mm(float(x0_)), mm(float(y0_)), mm(float(x1_)), mm(float(y1_))))
+
     def clear(c, r, layer):
         circ = pcbnew.SHAPE_CIRCLE(c, r)
         if not outline.Contains(c):
             return False
         if edge_dist(c) < r + edge_clr:
             return False
+        for l, ax0, ay0, ax1, ay1 in avoid:
+            if l == layer and ax0 - r <= c.x <= ax1 + r and ay0 - r <= c.y <= ay1 + r:
+                return False
+        for d, dd in drills:  # copper to any hole, other net or not
+            if (d - c).EuclideanNorm() < r + dd / 2 + hole_clr:
+                return False
         return not any(o.Collide(circ, clr) for o in others[layer])
 
     def touches(shapes, c, layer):
-        circ = pcbnew.SHAPE_CIRCLE(c, tw // 2)
+        # the narrower of track and via must reach: a path that starts or ends with a via
+        # has no track stub, so the via itself has to overlap the copper it joins
+        circ = pcbnew.SHAPE_CIRCLE(c, min(tw, vd) // 2)
         return any(l == layer and s.Collide(circ, 0) for l, s in shapes)
 
     free = {}
@@ -142,6 +186,9 @@ def main():
         if (i, j) not in viaok:
             c = pt(i, j)
             ok = all(clear(c, vd // 2, l) for l in COPPER)
+            if ok:  # the via's own hole against other nets' copper
+                hole = pcbnew.SHAPE_CIRCLE(c, vdrill // 2)
+                ok = not any(o.Collide(hole, hole_clr) for l in COPPER for o in others[l])
             if ok and any(sp.Collide(pcbnew.SHAPE_CIRCLE(c, vd // 2), clr) for sp in smd_pads):
                 ok = False
             if ok:
@@ -187,7 +234,7 @@ def main():
                 dist[n], prev[n] = nd, (i, j, li)
                 heapq.heappush(pq, (nd, *n))
     if goal is None:
-        sys.exit("no route found; try a larger --margin or a thinner --width")
+        sys.exit(f"no route found ({len(dist)} cells reached, {sum(viaok.values())} via sites); try a larger --margin or a thinner --width")
 
     path = [goal]
     while path[-1] in prev:
@@ -199,23 +246,36 @@ def main():
     # turn cells into segments and vias
     netinfo = board.FindNet(a.net)
     segs, vias = [], []
-    run = [path[0]]
+    runs = [[path[0]]]
     for prev_c, cur in zip(path, path[1:]):
         if cur[2] != prev_c[2]:
-            if len(run) > 1:
-                segs.append((run, COPPER[prev_c[2]]))
             vias.append(pt(cur[0], cur[1]))
-            run = [cur]
+            runs.append([cur])
+        else:
+            runs[-1].append(cur)
+
+    def seg_clear(p, q, layer):
+        n = max(1, int(math.hypot(q[0] - p[0], q[1] - p[1]) * 2))
+        for k in range(n + 1):
+            x = p[0] + (q[0] - p[0]) * k / n
+            y = p[1] + (q[1] - p[1]) * k / n
+            c = pcbnew.VECTOR2I(int(x0 + x * g), int(y0 + y * g))
+            if not clear(c, tw // 2, layer):
+                return False
+        return True
+
+    # string-pull each same-layer run: keep only the corners needed to stay clear
+    for run in runs:
+        if len(run) < 2:
             continue
-        if len(run) >= 2:
-            d1 = (run[-1][0] - run[-2][0], run[-1][1] - run[-2][1])
-            d2 = (cur[0] - run[-1][0], cur[1] - run[-1][1])
-            if d1 != d2:
-                segs.append((run, COPPER[cur[2]]))
-                run = [run[-1]]
-        run.append(cur)
-    if len(run) > 1:
-        segs.append((run, COPPER[run[-1][2]]))
+        layer = COPPER[run[0][2]]
+        i = 0
+        while i < len(run) - 1:
+            j = len(run) - 1
+            while j > i + 1 and not seg_clear(run[i], run[j], layer):
+                j -= 1
+            segs.append(([run[i], run[j]], layer))
+            i = j
 
     for run, layer in segs:
         a_, b_ = pt(run[0][0], run[0][1]), pt(run[-1][0], run[-1][1])
