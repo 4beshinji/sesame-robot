@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run KiCad 10 tools headlessly via the official Docker image.
+# The current directory is mounted at /w, so pass paths relative to it.
+#   tools/kicad-docker kicad-cli pcb drc --refill-zones board.kicad_pcb
+#   tools/kicad-docker python3 script.py board.kicad_pcb   (pcbnew API available)
+set -euo pipefail
+IMAGE="${KICAD_IMAGE:-kicad/kicad:10.0}"
+exec docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD":/w -w /w "$IMAGE" "$@"
