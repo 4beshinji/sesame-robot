@@ -13,8 +13,19 @@ tools/kicad-docker kicad-cli pcb import -o out.kicad_pcb in.json
 # DRC with zone refill; rules come from the matching .kicad_pro
 tools/kicad-docker kicad-cli pcb drc --refill-zones --format json -o drc.json distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb
 
-# Connectivity of one net through zone fills, tracks, vias and pads
-tools/kicad-docker python3 tools/net_islands.py distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb GND
+# Connectivity of every net (exit 1 if a net is split or a pad changed net vs the V3.1 import)
+tools/kicad-docker python3 tools/net_islands.py distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb ALL \
+  --ref distro-v3.2/kicad/padmap-v3.1.json
+
+# DRC counts and new/fixed items against the untouched import (runs on the host)
+python3 -I tools/drc_diff.py distro-v3.2/kicad/drc-baseline.json distro-v3.2/kicad/drc-current.json
+
+# Route a cut-off piece of a net back to the rest of it (grid router, both layers, vias)
+tools/kicad-docker python3 tools/bridge_net.py IN.kicad_pcb D1.2 OUT.kicad_pcb --width 0.4 --dry-run
+
+# Draw a region (board mm) with net names; highlighted net in green; F, B or FB layers
+tools/kicad-docker python3 tools/render_region.py BOARD 146 94 166 112 distro-v3.2/kicad/render/x.svg GND B
+inkscape distro-v3.2/kicad/render/x.svg --export-type=png --export-filename=distro-v3.2/kicad/render/x.png
 
 # Places where a stitching via fits between top and bottom fills of a net
 tools/kicad-docker python3 tools/find_via_sites.py distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb D1.2 GND 0.6
@@ -31,4 +42,8 @@ Notes:
   so check the ground net with `tools/net_islands.py`, not DRC alone.
 - `.kicad_pcb` is plain S-expression text. Small edits can be made directly, but
   edit through `pcbnew` for anything that touches geometry or zones.
-- Run DRC after every change and compare its counts with `distro-v3.2/kicad/drc-baseline.json`.
+- After every change: DRC to `drc-current.json`, `drc_diff.py` against the baseline, and
+  `net_islands.py ALL --ref`. A change is good when the pad map is unchanged, no net is
+  split and DRC shows no new items.
+- Circuit simulation: `ngspice` is in the container (`tools/kicad-docker ngspice -b deck.cir`).
+  It checks part values (caps, buck loop), not layout.
