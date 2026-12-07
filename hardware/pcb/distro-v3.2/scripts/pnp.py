@@ -65,6 +65,7 @@ def main():
             ry = dx * math.sin(da) + dy * math.cos(da)
             r[kx], r[ky] = fmt(nx + rx), fmt(ny + ry)
         r["Rotation"] = f"{(float(r['Rotation']) + (a1 - a0)) % 360:g}"
+        r["Comment"] = cur[ref][5]  # V3.2 values (e.g. U8 CH224A), not V3.1's
     for ref, (x, y, a, back, fp, val) in sorted(cur.items()):
         if ref in seen:
             continue

@@ -72,6 +72,18 @@ tools/kicad-docker python3 distro-v3.2/scripts/silk_refs.py OUT.kicad_pcb OUT.ki
 # V3.2 step 11: power tracks widened, C20 to 0603, bottom test pads (~10 min)
 distro-v3.2/scripts/step11.sh IN.kicad_pcb OUT.kicad_pcb
 
+# V3.2 step 12: the fork's board name and URL on the front silkscreen
+tools/kicad-docker python3 distro-v3.2/scripts/rebrand.py IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 13: board values for the parts moved to JLCPCB basic parts (BOM change)
+tools/kicad-docker python3 distro-v3.2/scripts/jlc_basic.py IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 14: U8 CH224K -> CH224A (R4, R8 to 0 ohm; BOM change)
+tools/kicad-docker python3 distro-v3.2/scripts/ch224a.py IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 15: three star-struck faces in place of the V3.1 face art (front silk)
+tools/kicad-docker python3 distro-v3.2/scripts/emoji.py IN.kicad_pcb OUT.kicad_pcb
+
 # Connect pads solid to their zones (after a track cuts their thermal spokes)
 tools/kicad-docker python3 tools/pad_full.py BOARD U8.11 C13.2
 

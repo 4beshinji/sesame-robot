@@ -9,7 +9,7 @@ can run headless (DRC, zone fill, Gerber export, Python API).
   design rules set in `kicad/sesame-distro-v3.2.kicad_pro`.
 - `kicad/drc-baseline.json`: DRC of the unchanged import (1090 items, most of
   them silkscreen and via size). `kicad/drc-current.json`: DRC of the board now
-  (175 items, none of them copper: silkscreen, courtyards, the U8 footprint keep-out,
+  (174 items, none of them copper: silkscreen, courtyards, the U8 footprint keep-out,
   paste margins, USBC1's own pad-to-hole, starved thermals on pads joined by tracks).
 - `scripts/`: the edits to the V3.1 board as scripts, so they can be read, rerun
   and changed (see "Buck stage re-layout" below).
@@ -46,7 +46,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
 | 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
-| 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | replaced: 100 nF 50 V X7R 0402, Walsin 0402B104K500CT ([LCSC C152814](https://www.lcsc.com/product-detail/C152814.html)), a JLCPCB basic part | |
+| 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | replaced: 100 nF 50 V X7R 0402, Samsung CL05B104KB54PNC ([LCSC C307331](https://www.lcsc.com/product-detail/C307331.html)), a JLCPCB basic part (step 13; Walsin C152814 before, an extended part) | |
 | 10 | Mounting holes 2.032 mm NPTH: about the M2 screw's own diameter, and IO45 ran under the screw head (1.33 mm from the lower hole) | fixed: holes 2.1 mm, front-copper keep-out of 2.2 mm radius, IO45 moved to the back; see "Mounting holes" below | `hardware/cad/tools/pcb_frame_fit.py` |
 | 11 | Battery + feed (CN1 to the power switch) 0.2 mm: 436 % of its IPC-2221 current at 4.4 A; one 0.5 mm 5V_SERVO path to the eight headers: 255 % at 5 A | fixed: battery feed 1.0 mm; header chain 1.5 mm and a second 0.8 mm feed from L1; see "Power feeds" below | `tools/power_path.py` |
 | 12 | No battery under-voltage cut-off (upstream #47): the buck runs a 2S pack down until U2's internal 3.5 V lockout; nothing reads the battery voltage. C8/C9 are 6.3 V parts at 5.76 V | fixed: U2 EN divider stops the servo supply below 5.77 V; battery voltage on IO3; C8/C9 10 V; see "Battery protection" below | |
@@ -308,6 +308,53 @@ The rest, checked against the board:
   from the battery) that is 0.25 V and 1 W lost, against about 0.04 V with the
   CSD25402Q3A FETs, and the limit would cut servo current peaks.
 
+## Board name (step 12)
+
+The front silkscreen carried the upstream author's board name and URL ("SESAME DISTRO",
+"www.doriantodd.com"). Apache 2.0 (the repository's licence) allows selling the board
+but grants no right to those names (section 6), so `scripts/rebrand.py` replaces them
+with "TANGLETETRA" and "tangle-tech.com", same place and size. DRC 173 -> 174: the old
+URL already touched R9's silk outline once; the "g" descenders now touch it twice
+(cosmetic, silk on silk).
+
+Step 15 (`scripts/emoji.py`): the V3.1 face art under the name becomes three star-struck
+faces in silk (2.0 mm circles at 0.15 mm, filled star eyes and grin). DRC unchanged.
+
+## JLCPCB basic parts (step 13)
+
+JLCPCB's Economic PCBA charges $3 for each extended part (a part not in its basic or
+preferred list). Checked against the daily basic/preferred list of
+[jlcpcb-parts-database](https://github.com/CDFER/jlcpcb-parts-database) (2026-11-20),
+four extended parts had a basic or preferred stand-in:
+
+| Parts | Was | Now |
+|---|---|---|
+| C2, C7, C18 | 100 nF Vishay VJ0402Y104KXJPW1BC (C3891429) | 100 nF 50 V X7R Samsung CL05B104KB54PNC (C307331, basic) |
+| C11, C_MUX1-3, C21 | 100 nF 50 V Walsin 0402B104K500CT (C152814) | the same C307331 |
+| C10 | 1 uF Y5V Yageo CC0402MRY5V6BB105 (C527031) | 1 uF 25 V X5R Samsung CL05A105KA5NQNC (C52923, basic, as C5) |
+| R2 | 62 k 0.1 % Yageo RT0603BRD0762KL (C136961) | 62 k 1 % Uniroyal 0603WAF6202T5E (C23221, preferred) |
+
+R2 at 1 % with R12 at 1 % puts VOUT within about 1.5 % of 5.76 V. Left extended: C12/C13
+(no basic 2.2 uF 0402 above 6.3 V), R6 (no basic 45.3 k), the ICs, FETs, L1, U4, D1, USBC1,
+the switches and the through-hole parts. `scripts/jlc_basic.py` sets C2, C7 and C18 to
+"100nF 50V" on the board; the BOM has 40 lines.
+
+## CH224A for CH224K (step 14)
+
+JLCPCB had no stock of U8, the USB PD sink CH224K (C970725). WCH's CH224 datasheet
+(V2.1, section 7.2.1) replaces a CH224K in single-resistor mode with the CH224A on the same
+PCB (WCH recommends the CH224A over the CH224K): same ESSOP-10 pinout, and
+
+- R4 (VBUS to pin 1) 1 k -> 0 ohm: CH224A's pin 1 is VHV, fed from VBUS directly with a
+  1 uF cap (C10, 25 V since step 13).
+- R8 (VBUS to pin 8) 10 k -> 0 ohm: pin 8 is VBUS sense, shorted to VHV.
+- R11 on CFG1 stays 24 k: 12 V in the CH224A table, as in the CH224K's.
+
+BOM: U8 CH224A (LCSC C42459160, about $0.24); R4, R8 0402WGF0000TCE (C17168, basic).
+`scripts/ch224a.py` sets the three values on the board. `scripts/pnp.py` now writes the
+board's values into the pick-and-place Comment column (it kept V3.1's: C12/C13 read 10 uF,
+C8/C9 22 uF).
+
 ## Schematic
 
 `tools/easyeda_sch.py` converts the V3.1 EasyEDA schematic
@@ -389,7 +436,7 @@ Run on the current board (`tools/power_path.py`, `sim/buck_loop.py`, KiCad DRC):
 2. Bench supply, 7.4 V, 0.3 A limit, into CN1 (BAT +/-), switch on, no servos, no
    module flashed: VSYS 7.4 V, 5V_SERVO 5.76 V, 3V3 3.3 V; LED1 on. Current should be
    tens of mA.
-3. USB-C from a PD charger: U8 (CH224K) asks for 12 V; VBUS 12 V, VSYS follows the
+3. USB-C from a PD charger: U8 (CH224A) asks for 12 V; VBUS 12 V, VSYS follows the
    higher source (U7 LTC4416).
 4. Flash the firmware over USB-C (ESP32S3 Dev Module, USB CDC on boot), check the serial
    console at 115200 and the OLED on JST1.
