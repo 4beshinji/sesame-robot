@@ -34,7 +34,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 |---|---|---|---|
 | 1 | GND island with no via: D1.2 (buck catch diode), C19.2, C_MUX1.1, R12.1 are cut off from GND | fixed by the buck re-layout (#7): D1.2 now sits in the hot-loop GND zone with C20 and U2, stitched to the bottom pour | `tools/net_islands.py` shows two GND groups; the bottom layer under the island is all signal traces, so a single stitching via does not fit. Needs local rerouting. See [issue #77](https://github.com/dorianborian/sesame-robot/issues/77) |
 | 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | confirmed (BOM + pad nets) | Change to 25 V or higher parts |
-| 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | confirmed (DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width) | Resize all to 0.3/0.5 minimum and clear the new clearance errors |
+| 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | fixed: every via at least 0.5/0.3, see "Via resize" below | DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width before |
 | 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | confirmed (DRC) | |
 | 5 | Silkscreen overlaps copper and other silk (≈400 items) | cosmetic | Clean up last |
 | 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
@@ -95,3 +95,29 @@ Left as it was (for later steps or a later pass):
 - IO47 now has 4 vias around the buck; IO45 crosses under the battery via with
   0.13 mm track and about 0.13 mm clearance on each side.
 - Hole-clearance, via-size and edge items of the V3.1 small vias: step 2 (#3, #4).
+
+## Via resize (#3)
+
+`scripts/via_step.sh` (about 1.5 h) takes the buck re-layout board to all vias at
+0.5/0.3 mm or larger, JLCPCB's 2-layer minimum
+([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities),
+[via size vs annular ring](https://jlcpcb.com/help/answers/detail/110-minimum-via-size-vs.-minimum-annular-ring-size)):
+
+1. `tools/resize_vias.py`: resize, then move each via that breaks a rule to the
+   nearest spot that clears it, straight (its tracks follow) or with a short dogleg
+   stub per layer.
+2. `tools/shove_via.py`: for the vias still stuck, slide the tracks in their way
+   (free ends move, joined tracks follow), or jog them round the via.
+3. `scripts/via_hand.py`, where nothing fits:
+   - C_MUX1 0.15 mm down, for the U8_1 via.
+   - The U3_3 corner at R7 re-laid without the top GND link under R7, which frees the
+     CC2 via.
+   - The GND via between EN and IO1 removed; C5.2 gets a new GND route.
+   - IO45's hop over CN1_2: CN1_2 0.08 mm NW, GATE_BAT's diagonal to U7.10 0.34 mm E.
+   - IO9's via off the IO47 diagonal; IO8 on the top layer from JST1.4 all the way,
+     and the 3V3 run it crossed rerouted (0.38 mm).
+4. `tools/bridge_net.py` routes C5.2 (GND), R7.1 (GND) and C11.2 (3V3) back.
+
+Checks: no net split, pad map unchanged (apart from C20); DRC 936 → 598. All via
+size, annular, drill and hole-to-hole items are gone, hole clearance 101 → 5 (3 VBUS
+tracks by a USBC1 NPTH, 2 inside the USBC1 footprint), clearance 4 → 2. No new item.

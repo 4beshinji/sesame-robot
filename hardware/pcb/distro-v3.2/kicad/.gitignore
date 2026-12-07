@@ -4,3 +4,4 @@ fp-info-cache
 render/
 work.kicad_*
 routed.kicad_*
+vias.kicad_*
