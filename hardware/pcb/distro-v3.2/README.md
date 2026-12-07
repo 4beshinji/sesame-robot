@@ -11,6 +11,10 @@ can run headless (DRC, zone fill, Gerber export, Python API).
   them silkscreen and via size). `kicad/drc-current.json`: DRC of the board now.
 - `scripts/`: the edits to the V3.1 board as scripts, so they can be read, rerun
   and changed (see "Buck stage re-layout" below).
+- `BOM_Sesame-Distro-Board-V3.2.csv`: the V3.1 BOM with the V3.2 changes (C12/C13,
+  C11/C_MUX1-3, new C20 = Samsung CL21A106KAYNNNE,
+  [LCSC C15850](https://www.lcsc.com/product-detail/C15850.html)). The board's Value
+  fields match it (`scripts/set_values.py`). Check stock and prices before ordering.
 - `sim/`: ngspice model of U2's input network, V3.1 against V3.2.
 - There is no KiCad schematic yet: `kicad-cli` cannot import EasyEDA schematics,
   so the netlist lives on the board pads. Use `../distro-v3.1/SCH_*.json` and its
@@ -33,14 +37,14 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | # | Problem | Status | Evidence |
 |---|---|---|---|
 | 1 | GND island with no via: D1.2 (buck catch diode), C19.2, C_MUX1.1, R12.1 are cut off from GND | fixed by the buck re-layout (#7): D1.2 now sits in the hot-loop GND zone with C20 and U2, stitched to the bottom pour | `tools/net_islands.py` shows two GND groups; the bottom layer under the island is all signal traces, so a single stitching via does not fit. Needs local rerouting. See [issue #77](https://github.com/dorianborian/sesame-robot/issues/77) |
-| 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | confirmed (BOM + pad nets) | Change to 25 V or higher parts |
+| 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | fixed: 2.2 µF 25 V X5R 0402, Samsung CL05A225KA5NUNC ([LCSC C307418](https://www.lcsc.com/product-detail/C307418.html)); C20 is the buck's bulk input cap now | BOM + pad nets |
 | 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | fixed: every via at least 0.5/0.3, see "Via resize" below | DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width before |
 | 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | fixed (step 2 and `scripts/clear_step.sh`, see "Clearance and edge" below); 2 hole-clearance items left inside the USBC1 footprint | DRC |
 | 5 | Silkscreen overlaps copper and other silk (≈400 items) | cosmetic | Clean up last |
 | 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
 | 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
-| 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | to check | |
+| 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | replaced: 100 nF 50 V X7R 0402, Walsin 0402B104K500CT ([LCSC C152814](https://www.lcsc.com/product-detail/C152814.html)), a JLCPCB basic part | |
 
 ## Tools
 

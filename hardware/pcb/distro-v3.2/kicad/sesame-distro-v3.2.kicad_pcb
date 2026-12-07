@@ -8348,7 +8348,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "2.2uF 25V"
 			(at 0 -3.4544 0)
 			(layer "F.SilkS")
 			(uuid "006a2c86-aab4-4e51-be87-18b800955df9")
@@ -9066,7 +9066,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 0 -3.4544 0)
 			(layer "F.SilkS")
 			(uuid "bf7ab949-a163-4bcc-a7e5-cdc6e47aa6d5")
@@ -15388,7 +15388,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "2.2uF 25V"
 			(at 0 -3.4544 270)
 			(layer "F.SilkS")
 			(uuid "e77639bb-caab-448a-af53-293212f2900f")
@@ -15714,7 +15714,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 0 -3.4544 90)
 			(layer "F.SilkS")
 			(uuid "a6ddab92-e283-4f1e-a44e-14a3b50dbf7a")
@@ -22280,7 +22280,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 0 -3.4544 270)
 			(layer "F.SilkS")
 			(uuid "c306a571-eeba-4027-9efb-74898ae9f7ec")
@@ -26333,7 +26333,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 0 -3.4544 270)
 			(layer "F.SilkS")
 			(uuid "f70feaa8-6027-413a-9d08-0d57e068c5a2")

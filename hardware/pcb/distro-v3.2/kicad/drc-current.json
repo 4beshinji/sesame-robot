@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-07T00:02:05",
+    "date": "2026-12-07T00:02:24",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -31,7 +31,7 @@
     ],
     "kicad_version": "10.0.8",
     "schematic_parity": [],
-    "source": "s3.kicad_pcb",
+    "source": "sesame-distro-v3.2.kicad_pcb",
     "unconnected_items": [],
     "violations": [
         {
@@ -1147,7 +1147,7 @@
                     "uuid": "9085bf70-a576-4452-be08-90afd2512286"
                 },
                 {
-                    "description": "Value field of C13 (10uF)",
+                    "description": "Value field of C13 (2.2uF 25V)",
                     "pos": {
                         "x": 161.0464,
                         "y": 92.093
@@ -1354,7 +1354,7 @@
                     "uuid": "9085bf70-a576-4452-be08-90afd2512286"
                 },
                 {
-                    "description": "Value field of C_MUX2 (100nF)",
+                    "description": "Value field of C_MUX2 (100nF 50V)",
                     "pos": {
                         "x": 162.1894,
                         "y": 92.093
@@ -3896,6 +3896,328 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "Value field of R14 (33kΩ)",
+                    "pos": {
+                        "x": 150.145,
+                        "y": 100.4716
+                    },
+                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
+                },
+                {
+                    "description": "Segment of U2 on TopSilkLayer",
+                    "pos": {
+                        "x": 152.2442,
+                        "y": 100.5994
+                    },
+                    "uuid": "f430aad6-2b33-42ad-983f-82d1be322b58"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C19 (47pF)",
+                    "pos": {
+                        "x": 150.33,
+                        "y": 99.8456
+                    },
+                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
+                },
+                {
+                    "description": "Value field of R14 (33kΩ)",
+                    "pos": {
+                        "x": 150.145,
+                        "y": 100.4716
+                    },
+                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C19 (47pF)",
+                    "pos": {
+                        "x": 150.33,
+                        "y": 99.8456
+                    },
+                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
+                },
+                {
+                    "description": "Segment of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 151.9773,
+                        "y": 99.9538
+                    },
+                    "uuid": "efe6739a-6c6c-4672-b3ca-22612533ef1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 152.1296,
+                        "y": 99.3014
+                    },
+                    "uuid": "26295025-3556-4450-8da9-82b360910dcf"
+                },
+                {
+                    "description": "Segment of U2 on TopSilkLayer",
+                    "pos": {
+                        "x": 152.2442,
+                        "y": 97.5566
+                    },
+                    "uuid": "fb688941-5158-480f-a776-9bfb24e5d633"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 152.1296,
+                        "y": 99.3014
+                    },
+                    "uuid": "26295025-3556-4450-8da9-82b360910dcf"
+                },
+                {
+                    "description": "Value field of C19 (47pF)",
+                    "pos": {
+                        "x": 150.33,
+                        "y": 99.8456
+                    },
+                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Arc of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 151.9772,
+                        "y": 99.8014
+                    },
+                    "uuid": "2bb11680-81bd-40a9-b2c6-4189d9db0bdc"
+                },
+                {
+                    "description": "Segment of U2 on TopSilkLayer",
+                    "pos": {
+                        "x": 152.2442,
+                        "y": 97.5566
+                    },
+                    "uuid": "fb688941-5158-480f-a776-9bfb24e5d633"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Arc of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 151.9772,
+                        "y": 99.8014
+                    },
+                    "uuid": "2bb11680-81bd-40a9-b2c6-4189d9db0bdc"
+                },
+                {
+                    "description": "Value field of C19 (47pF)",
+                    "pos": {
+                        "x": 150.33,
+                        "y": 99.8456
+                    },
+                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C6 (3.3nF)",
+                    "pos": {
+                        "x": 152.7884,
+                        "y": 104.0
+                    },
+                    "uuid": "79d28d2e-8391-4dfa-adc1-75702138a37f"
+                },
+                {
+                    "description": "Value field of R14 (33kΩ)",
+                    "pos": {
+                        "x": 150.145,
+                        "y": 100.4716
+                    },
+                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C19 (47pF)",
+                    "pos": {
+                        "x": 150.33,
+                        "y": 99.8456
+                    },
+                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
+                },
+                {
+                    "description": "Value field of C6 (3.3nF)",
+                    "pos": {
+                        "x": 152.7884,
+                        "y": 104.0
+                    },
+                    "uuid": "79d28d2e-8391-4dfa-adc1-75702138a37f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C2 (100nF)",
+                    "pos": {
+                        "x": 155.0844,
+                        "y": 99.08
+                    },
+                    "uuid": "289e2b52-7de9-49f9-9533-1a1b3345276c"
+                },
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                },
+                {
+                    "description": "Segment of C_MUX1 on TopSilkLayer",
+                    "pos": {
+                        "x": 156.3626,
+                        "y": 99.4925
+                    },
+                    "uuid": "6eb11479-2f3d-4d02-a286-2304e32dc724"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                },
+                {
+                    "description": "Arc of C_MUX1 on TopSilkLayer",
+                    "pos": {
+                        "x": 156.3626,
+                        "y": 99.6448
+                    },
+                    "uuid": "7204cd9d-8bf9-4c1e-97c1-254312a43b18"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R4 on TopSilkLayer",
+                    "pos": {
+                        "x": 156.8578,
+                        "y": 99.0686
+                    },
+                    "uuid": "09c42121-6b21-4c2e-9595-20895c49cee7"
+                },
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R4 on TopSilkLayer",
+                    "pos": {
+                        "x": 157.3102,
+                        "y": 99.0686
+                    },
+                    "uuid": "2d6fb61e-388f-4b88-a76a-caac03a1f686"
+                },
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
                     "description": "Segment of R14 on TopSilkLayer",
                     "pos": {
                         "x": 150.4542,
@@ -5828,52 +6150,6 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Value field of R14 (33kΩ)",
-                    "pos": {
-                        "x": 150.145,
-                        "y": 100.4716
-                    },
-                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
-                },
-                {
-                    "description": "Segment of U2 on TopSilkLayer",
-                    "pos": {
-                        "x": 152.2442,
-                        "y": 100.5994
-                    },
-                    "uuid": "f430aad6-2b33-42ad-983f-82d1be322b58"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Value field of C19 (47pF)",
-                    "pos": {
-                        "x": 150.33,
-                        "y": 99.8456
-                    },
-                    "uuid": "69196b0a-1d1d-415d-a6fe-b79db1ca2bee"
-                },
-                {
-                    "description": "Value field of R14 (33kΩ)",
-                    "pos": {
-                        "x": 150.145,
-                        "y": 100.4716
-                    },
-                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
                     "description": "Segment of U1 on TopSilkLayer",
                     "pos": {
                         "x": 120.242,
@@ -6288,58 +6564,12 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Segment of C2 on TopSilkLayer",
-                    "pos": {
-                        "x": 152.1296,
-                        "y": 99.3014
-                    },
-                    "uuid": "26295025-3556-4450-8da9-82b360910dcf"
-                },
-                {
-                    "description": "Segment of U2 on TopSilkLayer",
-                    "pos": {
-                        "x": 152.2442,
-                        "y": 97.5566
-                    },
-                    "uuid": "fb688941-5158-480f-a776-9bfb24e5d633"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
                     "description": "Arc of C2 on TopSilkLayer",
                     "pos": {
                         "x": 151.9752,
                         "y": 98.3586
                     },
                     "uuid": "c2e821c6-66ed-4299-a0a7-da0c4ece6102"
-                },
-                {
-                    "description": "Segment of U2 on TopSilkLayer",
-                    "pos": {
-                        "x": 152.2442,
-                        "y": 97.5566
-                    },
-                    "uuid": "fb688941-5158-480f-a776-9bfb24e5d633"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Arc of C2 on TopSilkLayer",
-                    "pos": {
-                        "x": 151.9772,
-                        "y": 99.8014
-                    },
-                    "uuid": "2bb11680-81bd-40a9-b2c6-4189d9db0bdc"
                 },
                 {
                     "description": "Segment of U2 on TopSilkLayer",
@@ -6564,6 +6794,29 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "Value field of C12 (2.2uF 25V)",
+                    "pos": {
+                        "x": 166.101,
+                        "y": 93.3376
+                    },
+                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
+                },
+                {
+                    "description": "Polygon on TopSilkLayer",
+                    "pos": {
+                        "x": 171.9523,
+                        "y": 94.1664
+                    },
+                    "uuid": "19497faf-0964-4151-8fb8-07704222ffad"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
                     "description": "PCB text 'www.doriantodd.com' on TopSilkLayer",
                     "pos": {
                         "x": 168.514,
@@ -6656,52 +6909,6 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Reference field of C12",
-                    "pos": {
-                        "x": 166.101,
-                        "y": 95.1156
-                    },
-                    "uuid": "3ae0b635-7cfa-4a95-929e-3756d4f012be"
-                },
-                {
-                    "description": "Polygon on TopSilkLayer",
-                    "pos": {
-                        "x": 168.2965,
-                        "y": 93.259
-                    },
-                    "uuid": "f784c462-8374-41b1-9f2b-4faf1e4bee92"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Value field of C12 (10uF)",
-                    "pos": {
-                        "x": 166.101,
-                        "y": 93.3376
-                    },
-                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
-                },
-                {
-                    "description": "Polygon on TopSilkLayer",
-                    "pos": {
-                        "x": 168.2965,
-                        "y": 93.259
-                    },
-                    "uuid": "f784c462-8374-41b1-9f2b-4faf1e4bee92"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
                     "description": "Segment on TopSilkLayer",
                     "pos": {
                         "x": 167.371,
@@ -6825,12 +7032,12 @@
                     "uuid": "29c65f98-8ede-4c85-ad59-0e3d6c232d07"
                 },
                 {
-                    "description": "Arc of C4 on TopSilkLayer",
+                    "description": "Value field of C1 (820uF)",
                     "pos": {
-                        "x": 167.5892,
-                        "y": 97.8486
+                        "x": 163.688,
+                        "y": 96.8936
                     },
-                    "uuid": "90070cc3-60c5-48bb-b2b4-d507a0c902d1"
+                    "uuid": "6ca2f9cc-0557-4e9a-aa0d-eb00dec8b8ad"
                 }
             ],
             "severity": "warning",
@@ -6848,12 +7055,12 @@
                     "uuid": "29c65f98-8ede-4c85-ad59-0e3d6c232d07"
                 },
                 {
-                    "description": "Value field of C1 (820uF)",
+                    "description": "Arc of C4 on TopSilkLayer",
                     "pos": {
-                        "x": 163.688,
-                        "y": 96.8936
+                        "x": 167.5892,
+                        "y": 97.8486
                     },
-                    "uuid": "6ca2f9cc-0557-4e9a-aa0d-eb00dec8b8ad"
+                    "uuid": "90070cc3-60c5-48bb-b2b4-d507a0c902d1"
                 }
             ],
             "severity": "warning",
@@ -6886,6 +7093,52 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
+                    "description": "Reference field of C12",
+                    "pos": {
+                        "x": 166.101,
+                        "y": 95.1156
+                    },
+                    "uuid": "3ae0b635-7cfa-4a95-929e-3756d4f012be"
+                },
+                {
+                    "description": "Polygon on TopSilkLayer",
+                    "pos": {
+                        "x": 168.2965,
+                        "y": 93.259
+                    },
+                    "uuid": "f784c462-8374-41b1-9f2b-4faf1e4bee92"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C12 (2.2uF 25V)",
+                    "pos": {
+                        "x": 166.101,
+                        "y": 93.3376
+                    },
+                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
+                },
+                {
+                    "description": "Polygon on TopSilkLayer",
+                    "pos": {
+                        "x": 168.2965,
+                        "y": 93.259
+                    },
+                    "uuid": "f784c462-8374-41b1-9f2b-4faf1e4bee92"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
                     "description": "Segment on TopSilkLayer",
                     "pos": {
                         "x": 168.641,
@@ -6909,7 +7162,30 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Value field of C12 (10uF)",
+                    "description": "Value field of C12 (2.2uF 25V)",
+                    "pos": {
+                        "x": 166.101,
+                        "y": 93.3376
+                    },
+                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
+                },
+                {
+                    "description": "Polygon on TopSilkLayer",
+                    "pos": {
+                        "x": 169.9974,
+                        "y": 93.6488
+                    },
+                    "uuid": "da7709fa-1f18-4546-84bf-d9a04c60811d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Value field of C12 (2.2uF 25V)",
                     "pos": {
                         "x": 166.101,
                         "y": 93.3376
@@ -6955,12 +7231,12 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Value field of C12 (10uF)",
+                    "description": "Value field of Q_BAT (CSD25402Q3A)",
                     "pos": {
-                        "x": 166.101,
-                        "y": 93.3376
+                        "x": 158.5084,
+                        "y": 90.6599
                     },
-                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
+                    "uuid": "2f0f2377-6540-4a03-832f-4dd8de2f704d"
                 },
                 {
                     "description": "Segment on TopSilkLayer",
@@ -7001,12 +7277,12 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Value field of Q_BAT (CSD25402Q3A)",
+                    "description": "Value field of C12 (2.2uF 25V)",
                     "pos": {
-                        "x": 158.5084,
-                        "y": 90.6599
+                        "x": 166.101,
+                        "y": 93.3376
                     },
-                    "uuid": "2f0f2377-6540-4a03-832f-4dd8de2f704d"
+                    "uuid": "006a2c86-aab4-4e51-be87-18b800955df9"
                 },
                 {
                     "description": "Segment on TopSilkLayer",
@@ -7130,282 +7406,6 @@
                         "y": 99.2796
                     },
                     "uuid": "2cd6490a-05e4-469a-9e1e-1f4ce77f2e3f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Reference field of C1",
-                    "pos": {
-                        "x": 163.688,
-                        "y": 98.6716
-                    },
-                    "uuid": "08d13608-1aa1-4e0e-a626-146bc15c208d"
-                },
-                {
-                    "description": "Arc of C1 on TopSilkLayer",
-                    "pos": {
-                        "x": 163.7261,
-                        "y": 103.6493
-                    },
-                    "uuid": "75faad2b-bb8f-4fc8-ab33-378ff676d2ed"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Reference field of C1",
-                    "pos": {
-                        "x": 163.688,
-                        "y": 98.6716
-                    },
-                    "uuid": "08d13608-1aa1-4e0e-a626-146bc15c208d"
-                },
-                {
-                    "description": "Segment of C9 on TopSilkLayer",
-                    "pos": {
-                        "x": 164.4237,
-                        "y": 99.2796
-                    },
-                    "uuid": "2cd6490a-05e4-469a-9e1e-1f4ce77f2e3f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Polygon on TopSilkLayer",
-                    "pos": {
-                        "x": 173.6623,
-                        "y": 93.1532
-                    },
-                    "uuid": "7f013229-d6d0-4fda-a9bb-9a027b1f1c63"
-                },
-                {
-                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
-                    "pos": {
-                        "x": 172.9547,
-                        "y": 105.095
-                    },
-                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "PCB text 'www.doriantodd.com' on TopSilkLayer",
-                    "pos": {
-                        "x": 168.514,
-                        "y": 95.611
-                    },
-                    "uuid": "27087c11-d135-4d1b-97cd-5c0d8c8b7892"
-                },
-                {
-                    "description": "Value field of U7 (LTC4416EMS#PBF)",
-                    "pos": {
-                        "x": 177.4294,
-                        "y": 99.078
-                    },
-                    "uuid": "dd0d7724-8d8d-4fa3-953e-2fdf6c126e8e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
-                    "pos": {
-                        "x": 172.9547,
-                        "y": 105.095
-                    },
-                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment on TopSilkLayer",
-                    "pos": {
-                        "x": 173.467,
-                        "y": 97.046
-                    },
-                    "uuid": "6ae833ad-575f-43dd-81b0-9403213f9715"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment on TopSilkLayer",
-                    "pos": {
-                        "x": 173.467,
-                        "y": 97.046
-                    },
-                    "uuid": "6ae833ad-575f-43dd-81b0-9403213f9715"
-                },
-                {
-                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
-                    "pos": {
-                        "x": 172.9547,
-                        "y": 105.095
-                    },
-                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment on TopSilkLayer",
-                    "pos": {
-                        "x": 175.88,
-                        "y": 99.459
-                    },
-                    "uuid": "09f25752-9c08-49cc-9000-be3a952fbc73"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of R3 on TopSilkLayer",
-                    "pos": {
-                        "x": 175.8248,
-                        "y": 97.8174
-                    },
-                    "uuid": "5a4342cf-6bfa-4383-9e9f-b93143f4ed30"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Segment of R3 on TopSilkLayer",
-                    "pos": {
-                        "x": 175.8248,
-                        "y": 98.8146
-                    },
-                    "uuid": "8ff0993e-ba46-4bf7-99c1-4521f4e6826d"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Reference field of U7",
-                    "pos": {
-                        "x": 175.6514,
-                        "y": 99.078
-                    },
-                    "uuid": "7dbb2142-6e23-47fa-8711-959376002163"
-                },
-                {
-                    "description": "Value field of U3 (SY8120B1ABC)",
-                    "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
-                    },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Value field of CN1 (XY-XH2.54-2A11-R)",
-                    "pos": {
-                        "x": 173.9496,
-                        "y": 115.3142
-                    },
-                    "uuid": "2f836a8e-2bfe-45f2-bf3f-5ed3a186d706"
-                },
-                {
-                    "description": "Reference field of C_MUX3",
-                    "pos": {
-                        "x": 173.3146,
-                        "y": 107.587
-                    },
-                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
                 }
             ],
             "severity": "warning",
@@ -7774,6 +7774,121 @@
                         "y": 106.7234
                     },
                     "uuid": "fce15989-7b17-4793-90ed-903970f5ffe2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of R14 (33kΩ)",
+                    "pos": {
+                        "x": 150.145,
+                        "y": 100.4716
+                    },
+                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
+                },
+                {
+                    "description": "Pad 8 [PH] of U2 on TopLayer",
+                    "pos": {
+                        "x": 151.623,
+                        "y": 101.7986
+                    },
+                    "uuid": "657875a8-eaef-4a55-9ff2-24c96eaee3c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 151.1325,
+                        "y": 99.8014
+                    },
+                    "uuid": "c79f6249-062f-4151-8f7d-266f10944b4c"
+                },
+                {
+                    "description": "Pad 9 [GND] of U2 on TopLayer",
+                    "pos": {
+                        "x": 149.718,
+                        "y": 99.078
+                    },
+                    "uuid": "fdf78465-b25a-45cd-be46-04391612eb45"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of C2 on TopSilkLayer",
+                    "pos": {
+                        "x": 151.2848,
+                        "y": 99.8014
+                    },
+                    "uuid": "931045f5-c451-4d0f-8c2f-eac4f1939dd6"
+                },
+                {
+                    "description": "Pad 9 [GND] of U2 on TopLayer",
+                    "pos": {
+                        "x": 149.718,
+                        "y": 99.078
+                    },
+                    "uuid": "fdf78465-b25a-45cd-be46-04391612eb45"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                },
+                {
+                    "description": "Pad 1 [VBUS] of R4 on TopLayer",
+                    "pos": {
+                        "x": 156.6512,
+                        "y": 98.57
+                    },
+                    "uuid": "051b01ea-0707-4e71-b6c6-74cb59f572f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX1",
+                    "pos": {
+                        "x": 154.925,
+                        "y": 98.4406
+                    },
+                    "uuid": "52b900dd-fed6-491f-aff7-674d5736facd"
+                },
+                {
+                    "description": "Pad 2 [U8_1] of R4 on TopLayer",
+                    "pos": {
+                        "x": 157.5168,
+                        "y": 98.57
+                    },
+                    "uuid": "4aafa593-ca5e-4782-9dae-d308784af554"
                 }
             ],
             "severity": "warning",
@@ -8220,29 +8335,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of R12",
-                    "pos": {
-                        "x": 146.1336,
-                        "y": 103.67
-                    },
-                    "uuid": "bf0f26ac-acbf-4ba9-8913-d609858c84c4"
-                },
-                {
-                    "description": "Pad 19 [IO11] of U1 on TopLayer",
-                    "pos": {
-                        "x": 145.5321,
-                        "y": 102.634
-                    },
-                    "uuid": "129d0243-2026-4eea-a83e-e06f6c304a6a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Reference field of C6",
                     "pos": {
                         "x": 151.0104,
@@ -8335,6 +8427,29 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "Reference field of R12",
+                    "pos": {
+                        "x": 146.1336,
+                        "y": 103.67
+                    },
+                    "uuid": "bf0f26ac-acbf-4ba9-8913-d609858c84c4"
+                },
+                {
+                    "description": "Pad 19 [IO11] of U1 on TopLayer",
+                    "pos": {
+                        "x": 145.5321,
+                        "y": 102.634
+                    },
+                    "uuid": "129d0243-2026-4eea-a83e-e06f6c304a6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "Segment of R2 on TopSilkLayer",
                     "pos": {
                         "x": 146.2394,
@@ -8372,6 +8487,29 @@
                         "y": 105.174
                     },
                     "uuid": "e9a46053-40a6-44f6-8c74-08b20a19d67c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R12",
+                    "pos": {
+                        "x": 146.1336,
+                        "y": 103.67
+                    },
+                    "uuid": "bf0f26ac-acbf-4ba9-8913-d609858c84c4"
+                },
+                {
+                    "description": "Pad 20 [IO12] of U1 on TopLayer",
+                    "pos": {
+                        "x": 145.5321,
+                        "y": 101.364
+                    },
+                    "uuid": "d52d5972-ff6b-4d71-9bab-1d16fb520f9e"
                 }
             ],
             "severity": "warning",
@@ -9117,29 +9255,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of R14 (33kΩ)",
-                    "pos": {
-                        "x": 150.145,
-                        "y": 100.4716
-                    },
-                    "uuid": "f0abc924-da20-4e7d-b6e7-2d53a679da15"
-                },
-                {
-                    "description": "Pad 8 [PH] of U2 on TopLayer",
-                    "pos": {
-                        "x": 151.623,
-                        "y": 101.7986
-                    },
-                    "uuid": "657875a8-eaef-4a55-9ff2-24c96eaee3c6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Value field of S1 (HX PH254-01-03-Z-L11.5 PCB PIN HEADER)",
                     "pos": {
                         "x": 121.3716,
@@ -9255,29 +9370,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of R5",
-                    "pos": {
-                        "x": 146.924,
-                        "y": 93.2614
-                    },
-                    "uuid": "52970aea-c107-4cec-aa13-c2087d368682"
-                },
-                {
-                    "description": "Pad 1 [IO0] of BOOT on TopLayer",
-                    "pos": {
-                        "x": 147.686,
-                        "y": 93.617
-                    },
-                    "uuid": "4e7a22d2-839f-40b5-acb7-dae59f7ed786"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Value field of R5 (10kΩ)",
                     "pos": {
                         "x": 146.543,
@@ -9301,20 +9393,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of R12",
+                    "description": "Reference field of R5",
                     "pos": {
-                        "x": 146.1336,
-                        "y": 103.67
+                        "x": 146.924,
+                        "y": 93.2614
                     },
-                    "uuid": "bf0f26ac-acbf-4ba9-8913-d609858c84c4"
+                    "uuid": "52970aea-c107-4cec-aa13-c2087d368682"
                 },
                 {
-                    "description": "Pad 20 [IO12] of U1 on TopLayer",
+                    "description": "Pad 1 [IO0] of BOOT on TopLayer",
                     "pos": {
-                        "x": 145.5321,
-                        "y": 101.364
+                        "x": 147.686,
+                        "y": 93.617
                     },
-                    "uuid": "d52d5972-ff6b-4d71-9bab-1d16fb520f9e"
+                    "uuid": "4e7a22d2-839f-40b5-acb7-dae59f7ed786"
                 }
             ],
             "severity": "warning",
@@ -10129,6 +10221,29 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "Reference field of C_MUX3",
+                    "pos": {
+                        "x": 173.3146,
+                        "y": 107.587
+                    },
+                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
+                },
+                {
+                    "description": "Pad 1 [3V3] of C17 on TopLayer",
+                    "pos": {
+                        "x": 174.548,
+                        "y": 104.793
+                    },
+                    "uuid": "70182188-1fbd-491b-ae58-939c26f211e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "Value field of C10 (1uF)",
                     "pos": {
                         "x": 172.705,
@@ -10158,29 +10273,6 @@
                         "y": 105.095
                     },
                     "uuid": "107c3657-ce19-462d-b2d0-262a71ed6a66"
-                },
-                {
-                    "description": "Pad 1 [3V3] of C17 on TopLayer",
-                    "pos": {
-                        "x": 174.548,
-                        "y": 104.793
-                    },
-                    "uuid": "70182188-1fbd-491b-ae58-939c26f211e0"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C_MUX3",
-                    "pos": {
-                        "x": 173.3146,
-                        "y": 107.587
-                    },
-                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
                 },
                 {
                     "description": "Pad 1 [3V3] of C17 on TopLayer",
@@ -10290,6 +10382,52 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
+                    "description": "Reference field of R7",
+                    "pos": {
+                        "x": 172.8066,
+                        "y": 102.253
+                    },
+                    "uuid": "480c907f-b206-44c2-8d3a-12aea60a0aa6"
+                },
+                {
+                    "description": "Pad 6 [GATE_USB] of U7 on TopLayer",
+                    "pos": {
+                        "x": 173.545,
+                        "y": 100.332
+                    },
+                    "uuid": "e4f6bad5-3456-46bb-83af-aaeb2e69f107"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of C11 (100nF 50V)",
+                    "pos": {
+                        "x": 170.9524,
+                        "y": 107.333
+                    },
+                    "uuid": "c306a571-eeba-4027-9efb-74898ae9f7ec"
+                },
+                {
+                    "description": "Pad 4 [VSYS] of U3 on TopLayer",
+                    "pos": {
+                        "x": 170.988,
+                        "y": 102.1199
+                    },
+                    "uuid": "48d146b0-9262-444f-b524-e6b0e4712516"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
                     "description": "Value field of C18 (100nF)",
                     "pos": {
                         "x": 169.3776,
@@ -10359,20 +10497,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of R7 (10kΩ)",
+                    "description": "Reference field of C11",
                     "pos": {
-                        "x": 169.5046,
-                        "y": 101.872
+                        "x": 169.1744,
+                        "y": 107.333
                     },
-                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
+                    "uuid": "879122fb-8594-42c7-bde9-b92a0c3b6d16"
                 },
                 {
-                    "description": "Pad 4 [GND] of U7 on TopLayer",
+                    "description": "Pad 1 [U3_1] of U3 on TopLayer",
                     "pos": {
-                        "x": 169.325,
-                        "y": 99.8321
+                        "x": 169.088,
+                        "y": 104.4181
                     },
-                    "uuid": "01d12e80-ecc7-4478-a5ac-eee6e345bdf9"
+                    "uuid": "7457d305-66d3-4f5b-af7b-ef31af30db58"
                 }
             ],
             "severity": "warning",
@@ -10382,20 +10520,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of R7 (10kΩ)",
+                    "description": "Reference field of C11",
                     "pos": {
-                        "x": 169.5046,
-                        "y": 101.872
+                        "x": 169.1744,
+                        "y": 107.333
                     },
-                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
+                    "uuid": "879122fb-8594-42c7-bde9-b92a0c3b6d16"
                 },
                 {
-                    "description": "Pad 3 [GND] of U7 on TopLayer",
+                    "description": "Pad 2 [GND] of U3 on TopLayer",
                     "pos": {
-                        "x": 169.325,
-                        "y": 99.332
+                        "x": 170.038,
+                        "y": 104.4181
                     },
-                    "uuid": "dcb362bb-5bf0-4a2a-9cf3-ab5546cb2fd7"
+                    "uuid": "a755f3ca-4b5e-435d-bc4f-4af8f072c0e3"
                 }
             ],
             "severity": "warning",
@@ -10405,135 +10543,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of R7 (10kΩ)",
+                    "description": "Value field of C11 (100nF 50V)",
                     "pos": {
-                        "x": 169.5046,
-                        "y": 101.872
+                        "x": 170.9524,
+                        "y": 107.333
                     },
-                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
+                    "uuid": "c306a571-eeba-4027-9efb-74898ae9f7ec"
                 },
                 {
-                    "description": "Pad 2 [U7_2] of U7 on TopLayer",
+                    "description": "Pad 3 [U3_3] of U3 on TopLayer",
                     "pos": {
-                        "x": 169.325,
-                        "y": 98.8321
+                        "x": 170.988,
+                        "y": 104.4181
                     },
-                    "uuid": "84d9be6c-cbe7-4920-8012-41d0d924d1e2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of USBC1",
-                    "pos": {
-                        "x": 174.7327,
-                        "y": 105.095
-                    },
-                    "uuid": "107c3657-ce19-462d-b2d0-262a71ed6a66"
-                },
-                {
-                    "description": "Pad 1 [GND] of R7 on TopLayer",
-                    "pos": {
-                        "x": 174.483,
-                        "y": 102.6858
-                    },
-                    "uuid": "56eeb605-3fe9-40a7-9541-f1dab6056e98"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
-                    "pos": {
-                        "x": 172.9547,
-                        "y": 105.095
-                    },
-                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
-                },
-                {
-                    "description": "Pad 1 [GND] of C18 on TopLayer",
-                    "pos": {
-                        "x": 172.832,
-                        "y": 102.6731
-                    },
-                    "uuid": "6c68ea66-ed07-4c81-ab3a-12dbcd917a4b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
-                    "pos": {
-                        "x": 172.9547,
-                        "y": 105.095
-                    },
-                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
-                },
-                {
-                    "description": "Pad 2 [VSYS] of C18 on TopLayer",
-                    "pos": {
-                        "x": 172.832,
-                        "y": 101.8329
-                    },
-                    "uuid": "8016ea16-6f08-41e2-8831-522178c686c7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R7",
-                    "pos": {
-                        "x": 172.8066,
-                        "y": 102.253
-                    },
-                    "uuid": "480c907f-b206-44c2-8d3a-12aea60a0aa6"
-                },
-                {
-                    "description": "Pad 2 [VSYS] of C18 on TopLayer",
-                    "pos": {
-                        "x": 172.832,
-                        "y": 101.8329
-                    },
-                    "uuid": "8016ea16-6f08-41e2-8831-522178c686c7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C_MUX3",
-                    "pos": {
-                        "x": 173.3146,
-                        "y": 107.587
-                    },
-                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
-                },
-                {
-                    "description": "Pad 1 [GND] of R7 on TopLayer",
-                    "pos": {
-                        "x": 174.483,
-                        "y": 102.6858
-                    },
-                    "uuid": "56eeb605-3fe9-40a7-9541-f1dab6056e98"
+                    "uuid": "e71320e5-1968-4e06-8c4d-5700c9ca3f23"
                 }
             ],
             "severity": "warning",
@@ -10574,12 +10597,127 @@
                     "uuid": "ab165a18-5656-4607-80f3-c56255816553"
                 },
                 {
-                    "description": "Pad 6 [GATE_USB] of U7 on TopLayer",
+                    "description": "Pad 2 [GND] of C17 on TopLayer",
                     "pos": {
-                        "x": 173.545,
-                        "y": 100.332
+                        "x": 173.148,
+                        "y": 104.793
                     },
-                    "uuid": "e4f6bad5-3456-46bb-83af-aaeb2e69f107"
+                    "uuid": "0e7328c9-5afa-4133-96a0-236532652c48"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
+                    "pos": {
+                        "x": 172.9547,
+                        "y": 105.095
+                    },
+                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
+                },
+                {
+                    "description": "Pad 1 [GND] of C18 on TopLayer",
+                    "pos": {
+                        "x": 172.832,
+                        "y": 102.6731
+                    },
+                    "uuid": "6c68ea66-ed07-4c81-ab3a-12dbcd917a4b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX3",
+                    "pos": {
+                        "x": 173.3146,
+                        "y": 107.587
+                    },
+                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
+                },
+                {
+                    "description": "Pad 2 [GND] of C17 on TopLayer",
+                    "pos": {
+                        "x": 173.148,
+                        "y": 104.793
+                    },
+                    "uuid": "0e7328c9-5afa-4133-96a0-236532652c48"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of USBC1",
+                    "pos": {
+                        "x": 174.7327,
+                        "y": 105.095
+                    },
+                    "uuid": "107c3657-ce19-462d-b2d0-262a71ed6a66"
+                },
+                {
+                    "description": "Pad 1 [GND] of R7 on TopLayer",
+                    "pos": {
+                        "x": 174.483,
+                        "y": 102.6858
+                    },
+                    "uuid": "56eeb605-3fe9-40a7-9541-f1dab6056e98"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_MUX3",
+                    "pos": {
+                        "x": 173.3146,
+                        "y": 107.587
+                    },
+                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
+                },
+                {
+                    "description": "Pad 1 [GND] of R7 on TopLayer",
+                    "pos": {
+                        "x": 174.483,
+                        "y": 102.6858
+                    },
+                    "uuid": "56eeb605-3fe9-40a7-9541-f1dab6056e98"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
+                    "pos": {
+                        "x": 172.9547,
+                        "y": 105.095
+                    },
+                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
+                },
+                {
+                    "description": "Pad 2 [VSYS] of C18 on TopLayer",
+                    "pos": {
+                        "x": 172.832,
+                        "y": 101.8329
+                    },
+                    "uuid": "8016ea16-6f08-41e2-8831-522178c686c7"
                 }
             ],
             "severity": "warning",
@@ -10597,12 +10735,35 @@
                     "uuid": "480c907f-b206-44c2-8d3a-12aea60a0aa6"
                 },
                 {
-                    "description": "Pad 6 [GATE_USB] of U7 on TopLayer",
+                    "description": "Pad 2 [VSYS] of C18 on TopLayer",
                     "pos": {
-                        "x": 173.545,
-                        "y": 100.332
+                        "x": 172.832,
+                        "y": 101.8329
                     },
-                    "uuid": "e4f6bad5-3456-46bb-83af-aaeb2e69f107"
+                    "uuid": "8016ea16-6f08-41e2-8831-522178c686c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of C_MUX3 (100nF 50V)",
+                    "pos": {
+                        "x": 171.5366,
+                        "y": 107.587
+                    },
+                    "uuid": "a6ddab92-e283-4f1e-a44e-14a3b50dbf7a"
+                },
+                {
+                    "description": "Pad 2 [VSYS] of C18 on TopLayer",
+                    "pos": {
+                        "x": 172.832,
+                        "y": 101.8329
+                    },
+                    "uuid": "8016ea16-6f08-41e2-8831-522178c686c7"
                 }
             ],
             "severity": "warning",
@@ -10643,12 +10804,12 @@
                     "uuid": "ab165a18-5656-4607-80f3-c56255816553"
                 },
                 {
-                    "description": "Pad 2 [GND] of C17 on TopLayer",
+                    "description": "Pad 6 [GATE_USB] of U7 on TopLayer",
                     "pos": {
-                        "x": 173.148,
-                        "y": 104.793
+                        "x": 173.545,
+                        "y": 100.332
                     },
-                    "uuid": "0e7328c9-5afa-4133-96a0-236532652c48"
+                    "uuid": "e4f6bad5-3456-46bb-83af-aaeb2e69f107"
                 }
             ],
             "severity": "warning",
@@ -10658,20 +10819,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C_MUX3",
+                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
                     "pos": {
-                        "x": 173.3146,
-                        "y": 107.587
+                        "x": 172.9547,
+                        "y": 105.095
                     },
-                    "uuid": "ec792b22-6f0b-48a0-b3c8-a8b44c18cba0"
+                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
                 },
                 {
-                    "description": "Pad 2 [GND] of C17 on TopLayer",
+                    "description": "Pad 9 [VBAT_RAW] of U7 on TopLayer",
                     "pos": {
-                        "x": 173.148,
-                        "y": 104.793
+                        "x": 173.545,
+                        "y": 98.8321
                     },
-                    "uuid": "0e7328c9-5afa-4133-96a0-236532652c48"
+                    "uuid": "69077b35-127b-470c-8e68-ba1a9efd0bc0"
                 }
             ],
             "severity": "warning",
@@ -10681,20 +10842,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of C11 (100nF)",
+                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
                     "pos": {
-                        "x": 170.9524,
-                        "y": 107.333
+                        "x": 172.9547,
+                        "y": 105.095
                     },
-                    "uuid": "c306a571-eeba-4027-9efb-74898ae9f7ec"
+                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
                 },
                 {
-                    "description": "Pad 3 [U3_3] of U3 on TopLayer",
+                    "description": "Pad 8 [VSYS] of U7 on TopLayer",
                     "pos": {
-                        "x": 170.988,
-                        "y": 104.4181
+                        "x": 173.545,
+                        "y": 99.332
                     },
-                    "uuid": "e71320e5-1968-4e06-8c4d-5700c9ca3f23"
+                    "uuid": "42bb8f16-d488-47c7-b682-7614ee4d4d09"
                 }
             ],
             "severity": "warning",
@@ -10704,20 +10865,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of U7",
+                    "description": "Value field of USBC1 (TYPE-C-31-M-12)",
                     "pos": {
-                        "x": 175.6514,
-                        "y": 99.078
+                        "x": 172.9547,
+                        "y": 105.095
                     },
-                    "uuid": "7dbb2142-6e23-47fa-8711-959376002163"
+                    "uuid": "ab165a18-5656-4607-80f3-c56255816553"
                 },
                 {
-                    "description": "Pad 2 [LED1_2] of R3 on TopLayer",
+                    "description": "Pad 10 [GATE_BAT] of U7 on TopLayer",
                     "pos": {
-                        "x": 176.3362,
-                        "y": 98.316
+                        "x": 173.545,
+                        "y": 98.332
                     },
-                    "uuid": "632b98b9-45b0-4abb-ba71-44c4785abff2"
+                    "uuid": "b97b5a1e-66f1-4032-8396-af6afef95f65"
                 }
             ],
             "severity": "warning",
@@ -10727,20 +10888,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of U7 (LTC4416EMS#PBF)",
+                    "description": "Value field of C18 (100nF)",
                     "pos": {
-                        "x": 177.4294,
-                        "y": 99.078
+                        "x": 169.3776,
+                        "y": 102.253
                     },
-                    "uuid": "dd0d7724-8d8d-4fa3-953e-2fdf6c126e8e"
+                    "uuid": "3dcd05b6-e334-4fe5-b5ae-419dd6ed0ea3"
                 },
                 {
-                    "description": "Pad 2 [LED1_2] of LED1 on TopLayer",
+                    "description": "Pad 1 [<no net>] of U7 on TopLayer",
                     "pos": {
-                        "x": 178.687,
-                        "y": 98.316
+                        "x": 169.325,
+                        "y": 98.332
                     },
-                    "uuid": "4dfe23c4-4e20-42ae-9178-5b7769627707"
+                    "uuid": "c420171b-dde4-48a0-9649-694d4bd09fa3"
                 }
             ],
             "severity": "warning",
@@ -10750,20 +10911,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of U7 (LTC4416EMS#PBF)",
+                    "description": "Value field of R7 (10kΩ)",
                     "pos": {
-                        "x": 177.4294,
-                        "y": 99.078
+                        "x": 169.5046,
+                        "y": 101.872
                     },
-                    "uuid": "dd0d7724-8d8d-4fa3-953e-2fdf6c126e8e"
+                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
                 },
                 {
-                    "description": "Pad 1 [3V3] of R3 on TopLayer",
+                    "description": "Pad 2 [U7_2] of U7 on TopLayer",
                     "pos": {
-                        "x": 177.2018,
-                        "y": 98.316
+                        "x": 169.325,
+                        "y": 98.8321
                     },
-                    "uuid": "96dac33a-4ec8-40d6-9238-076dfca348a8"
+                    "uuid": "84d9be6c-cbe7-4920-8012-41d0d924d1e2"
                 }
             ],
             "severity": "warning",
@@ -10773,20 +10934,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of U3 (SY8120B1ABC)",
+                    "description": "Value field of C18 (100nF)",
                     "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
+                        "x": 169.3776,
+                        "y": 102.253
                     },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
+                    "uuid": "3dcd05b6-e334-4fe5-b5ae-419dd6ed0ea3"
                 },
                 {
-                    "description": "Pad 2 [LED1_2] of R3 on TopLayer",
+                    "description": "Pad 2 [U7_2] of U7 on TopLayer",
                     "pos": {
-                        "x": 176.3362,
-                        "y": 98.316
+                        "x": 169.325,
+                        "y": 98.8321
                     },
-                    "uuid": "632b98b9-45b0-4abb-ba71-44c4785abff2"
+                    "uuid": "84d9be6c-cbe7-4920-8012-41d0d924d1e2"
                 }
             ],
             "severity": "warning",
@@ -10796,20 +10957,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of U3 (SY8120B1ABC)",
+                    "description": "Value field of R7 (10kΩ)",
                     "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
+                        "x": 169.5046,
+                        "y": 101.872
                     },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
+                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
                 },
                 {
-                    "description": "Pad 1 [3V3] of R3 on TopLayer",
+                    "description": "Pad 3 [GND] of U7 on TopLayer",
                     "pos": {
-                        "x": 177.2018,
-                        "y": 98.316
+                        "x": 169.325,
+                        "y": 99.332
                     },
-                    "uuid": "96dac33a-4ec8-40d6-9238-076dfca348a8"
+                    "uuid": "dcb362bb-5bf0-4a2a-9cf3-ab5546cb2fd7"
                 }
             ],
             "severity": "warning",
@@ -10819,20 +10980,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of R3",
+                    "description": "Value field of C18 (100nF)",
                     "pos": {
-                        "x": 176.769,
-                        "y": 99.9924
+                        "x": 169.3776,
+                        "y": 102.253
                     },
-                    "uuid": "5f6e5fe6-c58b-4883-a6e8-e58c03c2468b"
+                    "uuid": "3dcd05b6-e334-4fe5-b5ae-419dd6ed0ea3"
                 },
                 {
-                    "description": "PTH pad 1 [GND] of USBC1",
+                    "description": "Pad 4 [GND] of U7 on TopLayer",
                     "pos": {
-                        "x": 177.6034,
-                        "y": 100.5949
+                        "x": 169.325,
+                        "y": 99.8321
                     },
-                    "uuid": "e39bb2e7-01d2-454f-b904-3a4eda420ae9"
+                    "uuid": "01d12e80-ecc7-4478-a5ac-eee6e345bdf9"
                 }
             ],
             "severity": "warning",
@@ -10842,20 +11003,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of U3 (SY8120B1ABC)",
+                    "description": "Value field of C18 (100nF)",
                     "pos": {
-                        "x": 169.784,
-                        "y": 98.5446
+                        "x": 169.3776,
+                        "y": 102.253
                     },
-                    "uuid": "f9973772-c23c-4e30-a14e-0251c1392fa9"
+                    "uuid": "3dcd05b6-e334-4fe5-b5ae-419dd6ed0ea3"
                 },
                 {
-                    "description": "Pad 2 [LED1_2] of LED1 on TopLayer",
+                    "description": "Pad 5 [<no net>] of U7 on TopLayer",
                     "pos": {
-                        "x": 178.687,
-                        "y": 98.316
+                        "x": 169.325,
+                        "y": 100.332
                     },
-                    "uuid": "4dfe23c4-4e20-42ae-9178-5b7769627707"
+                    "uuid": "aa59ae86-0c3e-45b3-82bf-4d0eb47d9413"
                 }
             ],
             "severity": "warning",
@@ -10865,20 +11026,43 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of LED1",
+                    "description": "Value field of R7 (10kΩ)",
                     "pos": {
-                        "x": 179.5917,
-                        "y": 100.4298
+                        "x": 169.5046,
+                        "y": 101.872
                     },
-                    "uuid": "d2132c80-041a-4b2f-a6b4-52530f0f1652"
+                    "uuid": "f05787d0-2818-40f4-afc3-4aae80ae061a"
                 },
                 {
-                    "description": "PTH pad 2 [GND] of USBC1",
+                    "description": "Pad 4 [GND] of U7 on TopLayer",
                     "pos": {
-                        "x": 181.7832,
-                        "y": 100.5949
+                        "x": 169.325,
+                        "y": 99.8321
                     },
-                    "uuid": "3fef072a-4fd1-4910-a90b-c1838bb20915"
+                    "uuid": "01d12e80-ecc7-4478-a5ac-eee6e345bdf9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of C18 (100nF)",
+                    "pos": {
+                        "x": 169.3776,
+                        "y": 102.253
+                    },
+                    "uuid": "3dcd05b6-e334-4fe5-b5ae-419dd6ed0ea3"
+                },
+                {
+                    "description": "Pad 3 [GND] of U7 on TopLayer",
+                    "pos": {
+                        "x": 169.325,
+                        "y": 99.332
+                    },
+                    "uuid": "dcb362bb-5bf0-4a2a-9cf3-ab5546cb2fd7"
                 }
             ],
             "severity": "warning",
@@ -11417,213 +11601,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C10",
-                    "pos": {
-                        "x": 172.705,
-                        "y": 106.0376
-                    },
-                    "uuid": "35e4a9e3-4781-4d75-8762-97170bd98365"
-                },
-                {
-                    "description": "Pad 2 [VBUS] of C_MUX3 on TopLayer",
-                    "pos": {
-                        "x": 174.991,
-                        "y": 107.1669
-                    },
-                    "uuid": "4e964b3f-aa19-4b7d-bcad-70061ea9f6d3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C17",
-                    "pos": {
-                        "x": 173.848,
-                        "y": 106.7234
-                    },
-                    "uuid": "b96de4d5-9d5c-4b1d-9982-07dddba7794f"
-                },
-                {
-                    "description": "Pad 2 [VBUS] of C_MUX3 on TopLayer",
-                    "pos": {
-                        "x": 174.991,
-                        "y": 107.1669
-                    },
-                    "uuid": "4e964b3f-aa19-4b7d-bcad-70061ea9f6d3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of JST1 (JST-XH-4-PIN)",
-                    "pos": {
-                        "x": 170.165,
-                        "y": 106.0376
-                    },
-                    "uuid": "2b25e66f-8df6-4fe3-86f7-2a0a9e9643b7"
-                },
-                {
-                    "description": "Pad 2 [VBUS] of C_MUX3 on TopLayer",
-                    "pos": {
-                        "x": 174.991,
-                        "y": 107.1669
-                    },
-                    "uuid": "4e964b3f-aa19-4b7d-bcad-70061ea9f6d3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of JST1 (JST-XH-4-PIN)",
-                    "pos": {
-                        "x": 170.165,
-                        "y": 106.0376
-                    },
-                    "uuid": "2b25e66f-8df6-4fe3-86f7-2a0a9e9643b7"
-                },
-                {
-                    "description": "Pad B8 [<no net>] of USBC1 on TopLayer",
-                    "pos": {
-                        "x": 176.8348,
-                        "y": 106.6701
-                    },
-                    "uuid": "9594935f-3068-4bbb-98b9-c73a162fdace"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of JST1 (JST-XH-4-PIN)",
-                    "pos": {
-                        "x": 170.165,
-                        "y": 106.0376
-                    },
-                    "uuid": "2b25e66f-8df6-4fe3-86f7-2a0a9e9643b7"
-                },
-                {
-                    "description": "Pad A5 [CC1] of USBC1 on TopLayer",
-                    "pos": {
-                        "x": 176.8348,
-                        "y": 106.1699
-                    },
-                    "uuid": "0041edb2-e98a-4431-97ec-63ba249d7b32"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of JST1 (JST-XH-4-PIN)",
-                    "pos": {
-                        "x": 170.165,
-                        "y": 106.0376
-                    },
-                    "uuid": "2b25e66f-8df6-4fe3-86f7-2a0a9e9643b7"
-                },
-                {
-                    "description": "Pad A4B9 [VBUS] of USBC1 on TopLayer",
-                    "pos": {
-                        "x": 176.835,
-                        "y": 107.32
-                    },
-                    "uuid": "4e4877f0-6e42-4182-bfe8-8d100e75ac3a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C17",
-                    "pos": {
-                        "x": 173.848,
-                        "y": 106.7234
-                    },
-                    "uuid": "b96de4d5-9d5c-4b1d-9982-07dddba7794f"
-                },
-                {
-                    "description": "Pad B8 [<no net>] of USBC1 on TopLayer",
-                    "pos": {
-                        "x": 176.8348,
-                        "y": 106.6701
-                    },
-                    "uuid": "9594935f-3068-4bbb-98b9-c73a162fdace"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C17",
-                    "pos": {
-                        "x": 173.848,
-                        "y": 106.7234
-                    },
-                    "uuid": "b96de4d5-9d5c-4b1d-9982-07dddba7794f"
-                },
-                {
-                    "description": "Pad A4B9 [VBUS] of USBC1 on TopLayer",
-                    "pos": {
-                        "x": 176.835,
-                        "y": 107.32
-                    },
-                    "uuid": "4e4877f0-6e42-4182-bfe8-8d100e75ac3a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Value field of C17 (22uF)",
-                    "pos": {
-                        "x": 173.848,
-                        "y": 108.5014
-                    },
-                    "uuid": "47478412-a56c-442d-92c5-0a40808a672c"
-                },
-                {
-                    "description": "PTH pad 4 [GND] of USBC1",
-                    "pos": {
-                        "x": 177.6034,
-                        "y": 109.2451
-                    },
-                    "uuid": "05e8cddf-ac21-47d9-b696-c8a3135cd43b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Value field of CN1 (XY-XH2.54-2A11-R)",
                     "pos": {
                         "x": 173.9496,
@@ -11693,7 +11670,7 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of C_MUX3 (100nF)",
+                    "description": "Value field of C_MUX3 (100nF 50V)",
                     "pos": {
                         "x": 171.5366,
                         "y": 107.587
@@ -11923,7 +11900,7 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of C11 (100nF)",
+                    "description": "Value field of C11 (100nF 50V)",
                     "pos": {
                         "x": 170.9524,
                         "y": 107.333
@@ -11946,7 +11923,7 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Value field of C_MUX3 (100nF)",
+                    "description": "Value field of C_MUX3 (100nF 50V)",
                     "pos": {
                         "x": 171.5366,
                         "y": 107.587
@@ -11983,6 +11960,29 @@
                         "y": 106.317
                     },
                     "uuid": "751dcc18-99e0-44e5-a866-f681aeb689f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Value field of JST1 (JST-XH-4-PIN)",
+                    "pos": {
+                        "x": 170.165,
+                        "y": 106.0376
+                    },
+                    "uuid": "2b25e66f-8df6-4fe3-86f7-2a0a9e9643b7"
+                },
+                {
+                    "description": "Pad 2 [GND] of C8 on TopLayer",
+                    "pos": {
+                        "x": 170.611,
+                        "y": 106.317
+                    },
+                    "uuid": "d374564f-cede-4dbe-8cc8-2dcdc92637e5"
                 }
             ],
             "severity": "warning",
