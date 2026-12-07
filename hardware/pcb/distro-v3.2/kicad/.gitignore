@@ -5,3 +5,7 @@ render/
 work.kicad_*
 routed.kicad_*
 vias.kicad_*
+fab-work/
+work[0-9].kicad_*
+s11.kicad_*
+schimp/

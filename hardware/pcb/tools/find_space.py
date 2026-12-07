@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Find places where a footprint fits: no copper of other nets within clearance of
-its pads, and no overlap of its courtyard with other footprints' courtyards.
+its pads, no overlap of its courtyard with other footprints' courtyards, and the courtyard
+inside the board outline with the pads at least the copper-to-edge clearance from it.
 
 Tries a grid of positions in a window and the four right-angle rotations; prints
 the fits closest to --near (a REF.PAD), with the pad nets' positions so you can
@@ -50,6 +51,28 @@ def main():
         if z.IsOnLayer(layer) and not z.GetIsRuleArea() and z.GetAssignedPriority() >= a.solid_priority:
             obstacles.append((z.GetNetname(), z.GetFilledPolysList(layer)))
 
+    outline = pcbnew.SHAPE_POLY_SET()
+    b.GetBoardPolygonOutlines(outline, True)
+    edge_clr = b.GetDesignSettings().m_CopperEdgeClearance
+    edge = []
+    for oi in range(outline.OutlineCount()):
+        ch = outline.Outline(oi)
+        n = ch.PointCount()
+        edge += [pcbnew.SHAPE_SEGMENT(ch.CPoint(k), ch.CPoint((k + 1) % n), 0) for k in range(n)]
+
+    def on_board(f):
+        for p in f.Pads():
+            shp = p.GetEffectiveShape(layer)
+            if not outline.Contains(p.GetPosition()) or any(e.Collide(shp, edge_clr) for e in edge):
+                return False
+        cy = f.GetCourtyard(cy_layer)
+        if cy.OutlineCount():
+            out = pcbnew.SHAPE_POLY_SET(cy)
+            out.BooleanSubtract(outline)
+            if out.Area() > 0:
+                return False
+        return True
+
     target = None
     if a.near:
         r, n = a.near.split(".")
@@ -85,6 +108,8 @@ def main():
                             if inter.Area() > 0:
                                 ok = False
                                 break
+                if ok:
+                    ok = on_board(fp)
                 if ok:
                     d = (pos - target).EuclideanNorm() if target else 0
                     pads = " ".join(f"{p.GetNetname()}@({MM(p.GetPosition().x):.2f},{MM(p.GetPosition().y):.2f})"

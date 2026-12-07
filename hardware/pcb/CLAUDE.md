@@ -59,6 +59,50 @@ tools/kicad-docker python3 distro-v3.2/scripts/silk_cleanup.py IN.kicad_pcb OUT.
 # V3.2 step 6: mounting holes to 2.1 mm, screw-head keep-out, IO45 off the front there
 distro-v3.2/scripts/mount_step.sh IN.kicad_pcb OUT.kicad_pcb
 
+# V3.2 step 7: reference designators moved clear of pads, silk and other parts, or hidden
+tools/kicad-docker python3 distro-v3.2/scripts/silk_refs.py IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 9: battery cut-off on U2 EN, battery voltage on IO3, C8/C9 at 10 V (~15 min)
+distro-v3.2/scripts/bat_step.sh IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 10: C2 out from under U2, VIN zone onto Q_USB's drain (kicad-happy findings)
+tools/kicad-docker python3 distro-v3.2/scripts/c2_move.py IN.kicad_pcb OUT.kicad_pcb
+tools/kicad-docker python3 distro-v3.2/scripts/silk_refs.py OUT.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 11: power tracks widened, C20 to 0603, bottom test pads (~10 min)
+distro-v3.2/scripts/step11.sh IN.kicad_pcb OUT.kicad_pcb
+
+# Connect pads solid to their zones (after a track cuts their thermal spokes)
+tools/kicad-docker python3 tools/pad_full.py BOARD U8.11 C13.2
+
+# Schematic from the V3.1 EasyEDA sheet with the board's values; check it against the board
+tools/kicad-docker python3 tools/board_parts.py BOARD distro-v3.2/kicad/schimp/parts.json
+python3 -I tools/easyeda_sch.py distro-v3.1/SCH_Sesame-Distro-Board-V3.1.json distro-v3.2/kicad/schimp/parts.json \
+  distro-v3.2/kicad/sesame-distro-v3.2.kicad_sch --bom distro-v3.2/BOM_Sesame-Distro-Board-V3.2.csv \
+  --title "Sesame Distro Board V3.2"
+tools/kicad-docker kicad-cli sch upgrade --force distro-v3.2/kicad/sesame-distro-v3.2.kicad_sch
+tools/kicad-docker kicad-cli sch export netlist --format kicadxml -o distro-v3.2/kicad/schimp/net.xml \
+  distro-v3.2/kicad/sesame-distro-v3.2.kicad_sch
+python3 -I tools/sch_vs_board.py distro-v3.2/kicad/schimp/net.xml distro-v3.2/kicad/schimp/parts.json
+
+# Refill zones and save (for tools that read stored fills, e.g. kicad-happy)
+tools/kicad-docker python3 tools/refill.py BOARD
+
+# 3D render to PNG (no part bodies: the EasyEDA import has no 3D models)
+tools/kicad-docker kicad-cli pcb render --side top --quality high --zoom 1.5 -o distro-v3.2/kicad/render/top.png BOARD
+
+# Fabrication files (Gerber zip, pick-and-place in the V3.1/JLCPCB format, JLCPCB BOM, layer PNGs)
+distro-v3.2/scripts/fab.sh
+
+# DC current of a power net against IPC-2221 (resistor network, loads at pads)
+tools/kicad-docker python3 tools/power_path.py BOARD 5V_SERVO L1.2 --load S0.2=0.625 --load S7.2=0.625
+
+# Widen a net's tracks to the widest of --widths that keeps every rule (run DRC after)
+tools/kicad-docker python3 tools/widen_tracks.py IN.kicad_pcb OUT.kicad_pcb 5V_SERVO --widths 1.5 1.2 1.0 0.8
+
+# U2 loop phase margin and load-step dip (ngspice in the container)
+python3 -I distro-v3.2/sim/buck_loop.py
+
 # Board against the frame and top cover of the STEP model (build123d, on the host; from the repo root)
 bash hardware/cad/tools/run.sh hardware/cad/tools/pcb_frame_fit.py fit.png
 
