@@ -1,0 +1,4 @@
+# Latest stable CAD tooling; intentionally no version pins.
+build123d
+trimesh
+matplotlib

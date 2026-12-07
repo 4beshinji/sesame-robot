@@ -2,3 +2,6 @@
 .idea/
 __pycache__/
 *.pyc
+
+# Local CAD environment (hardware/cad/tools/setup.sh), never in Git
+/.data/

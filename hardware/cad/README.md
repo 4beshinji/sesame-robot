@@ -19,3 +19,16 @@ You do not need a paid CAD suite to remix Sesame’s parts. A few practical work
 > [!TIP]
 > Keep the original STEP/ Fusion file untouched and branch your edits into a copy. That way you can always rebase onto the upstream design if new hardware revisions ship.
 
+## Scripted checks (headless)
+
+`tools/` holds a build123d (OpenCASCADE) environment for reading the STEP model from
+scripts, kept out of Git in `.data/cad/` at the repository root:
+
+```sh
+bash hardware/cad/tools/setup.sh   # create or upgrade the environment (uv, Python 3.12)
+bash hardware/cad/tools/run.sh hardware/cad/tools/pcb_frame_fit.py fit.png
+```
+
+`pcb_frame_fit.py` places the Distro V3.2 board on the Internal-Frame by its mounting
+holes and reports its clearance to the frame and top cover.
+
