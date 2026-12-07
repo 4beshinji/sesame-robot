@@ -109,6 +109,19 @@ Servo servos[8];
 // Lolin S2 Mini Pinout
 const int servoPins[8] = {1, 2, 4, 6, 8, 10, 13, 14};
 
+// Battery monitor. Distro Board V3.2 (use the V3 pins above) has the battery voltage
+// divided by 4.03 on IO3 (R18 100k / R19 33k): set BATTERY_SENSE_PIN to 3 there.
+// -1 turns it off (V1/V2/V3.1 boards and the S2 Mini have no battery sense).
+// When the filtered voltage stays under BATTERY_SLEEP_VOLTS for BATTERY_LOW_MS, the
+// robot shows the sleepy face and goes to deep sleep (wakes on reset or power cycle).
+// The board itself cuts the servo supply at 5.77 V; this stops the ESP32's drain too.
+#define BATTERY_SENSE_PIN -1
+#define BATTERY_DIVIDER 4.03f       // (100k + 33k) / 33k
+#define BATTERY_SLEEP_VOLTS 6.2f    // 2S pack, 3.1 V a cell
+#define BATTERY_ABSENT_VOLTS 3.0f   // below this there is no battery (USB power, switch off)
+#define BATTERY_LOW_MS 10000        // servo current sags the pack: must stay low this long
+float batteryVolts = -1.0f;         // filtered; -1 = not measured
+
 // Subtrim values for each servo (offset in degrees)
 int8_t servoSubtrim[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -193,6 +206,7 @@ const FaceFpsEntry faceFpsEntries[] = {
 
 // Prototypes
 void setServoAngle(uint8_t channel, int angle);
+void updateBattery();
 void updateFaceBitmap(const unsigned char* bitmap);
 void setFace(const String& faceName);
 void setFaceMode(FaceAnimMode mode);
@@ -292,6 +306,9 @@ void handleGetStatus() {
   json += "\"currentFace\":\"" + currentFaceName + "\",";
   json += "\"networkConnected\":" + String(networkConnected ? "true" : "false") + ",";
   json += "\"apIP\":\"" + WiFi.softAPIP().toString() + "\"";
+  if (batteryVolts >= 0) {
+    json += ",\"batteryVolts\":" + String(batteryVolts, 2);
+  }
   if (networkConnected) {
     json += ",\"networkIP\":\"" + networkIP.toString() + "\"";
   }
@@ -758,6 +775,7 @@ void loop() {
   updateAnimatedFace();
   updateIdleBlink();
   updateWifiInfoScroll();
+  updateBattery();
 
   if (currentCommand != "") {
     String cmd = currentCommand;
@@ -821,6 +839,10 @@ void loop() {
           } else {
             Serial.println("Usage: face <name>");
           }
+        }
+        else if (strcmp(command_buffer, "bat") == 0) {
+          if (batteryVolts < 0) Serial.println("Battery sense is off (BATTERY_SENSE_PIN -1).");
+          else { Serial.print("Battery: "); Serial.print(batteryVolts, 2); Serial.println(" V"); }
         }
         else if (strcmp(command_buffer, "subtrim") == 0 || strcmp(command_buffer, "st") == 0) {
           Serial.println("Subtrim values:");
@@ -998,6 +1020,7 @@ void delayWithFace(unsigned long ms) {
     updateAnimatedFace();
     server.handleClient();
     dnsServer.processNextRequest();
+    updateBattery();
     delay(5);
   }
 }
@@ -1056,12 +1079,47 @@ void setServoAngle(uint8_t channel, int angle) {
   }
 }
 
+// Battery voltage every 200 ms, filtered; deep sleep after BATTERY_LOW_MS under the limit.
+void updateBattery() {
+#if BATTERY_SENSE_PIN >= 0
+  static unsigned long lastMs = 0;
+  static unsigned long lowSinceMs = 0;
+  static bool low = false;
+  unsigned long now = millis();
+  if (now - lastMs < 200) return;
+  lastMs = now;
+  float v = analogReadMilliVolts(BATTERY_SENSE_PIN) * BATTERY_DIVIDER / 1000.0f;
+  batteryVolts = (batteryVolts < 0) ? v : batteryVolts + 0.1f * (v - batteryVolts);
+  if (batteryVolts < BATTERY_ABSENT_VOLTS || batteryVolts >= BATTERY_SLEEP_VOLTS) {
+    low = false;
+    return;
+  }
+  if (!low) {
+    low = true;
+    lowSinceMs = now;
+    return;
+  }
+  if (now - lowSinceMs < BATTERY_LOW_MS) return;
+
+  Serial.print(F("Battery low ("));
+  Serial.print(batteryVolts, 2);
+  Serial.println(F(" V): deep sleep. Charge the pack, then reset or power-cycle."));
+  for (int i = 0; i < 8; i++) servos[i].detach();
+  setFace("sleepy");
+  delay(2000);  // last thing it does: nothing to service any more
+  display.ssd1306_command(SSD1306_DISPLAYOFF);
+  WiFi.mode(WIFI_OFF);
+  esp_deep_sleep_start();  // no wake-up source: only reset or power wakes it
+#endif
+}
+
 bool pressingCheck(String cmd, int ms) {
   unsigned long start = millis();
   while (millis() - start < ms) {
     server.handleClient();
     dnsServer.processNextRequest();
     updateAnimatedFace();
+    updateBattery();
     if (currentCommand != cmd) {
       runStandPose(1);
       return false;

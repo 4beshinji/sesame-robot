@@ -11,6 +11,7 @@ This document provides technical information on the firmware architecture, contr
 
 - [How to Flash the Firmware](#how-to-flash-the-firmware)
 - [Network Configuration](#network-configuration--connectivity)
+- [Battery Monitor (Distro Board V3.2)](#battery-monitor-distro-board-v32)
 - [API Reference](#api-reference)
   - [Legacy Web Endpoints](#legacy-web-endpoints)
   - [JSON API](#json-api-recommended-for-network-clients)
@@ -273,6 +274,25 @@ The scrolling text includes:
 - mDNS hostname
 - Captive portal instructions
 
+## Battery Monitor (Distro Board V3.2)
+
+Distro Board V3.2 has the battery voltage, divided by 4.03 (R18 100k / R19 33k), on IO3.
+The board also stops the servo supply by itself below 5.77 V, but the ESP32 keeps running
+from the battery. To let the firmware stop that drain, use the Distro Board V3 pins and set:
+
+```cpp
+#define BATTERY_SENSE_PIN 3
+```
+
+The firmware then reads the battery every 200 ms (filtered over about 2 s). When it stays
+under `BATTERY_SLEEP_VOLTS` (6.2 V, 3.1 V a cell) for `BATTERY_LOW_MS` (10 s), the robot
+shows the sleepy face, releases the servos and goes to deep sleep. It wakes only on reset
+or a power cycle: charge the pack first. Under 3 V it assumes there is no battery (USB
+power, power switch off) and does nothing.
+
+The voltage is in `/api/status` as `batteryVolts`, and the Serial command `bat` prints it.
+Leave `BATTERY_SENSE_PIN` at `-1` on every other board: they have no battery sense.
+
 ## API Reference
 
 The firmware exposes both legacy web endpoints and a modern JSON-based API for programmatic control.
@@ -336,9 +356,13 @@ GET /api/status
   "currentFace": "walk",
   "networkConnected": true,
   "apIP": "192.168.4.1",
-  "networkIP": "192.168.1.100"
+  "networkIP": "192.168.1.100",
+  "batteryVolts": 7.62
 }
 ```
+
+`networkIP` is present only when connected to a network, `batteryVolts` only when the
+battery monitor is on (see [Battery Monitor](#battery-monitor-distro-board-v32)).
 
 #### Send Commands
 
