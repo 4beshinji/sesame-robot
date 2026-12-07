@@ -8,7 +8,9 @@ can run headless (DRC, zone fill, Gerber export, Python API).
   `../distro-v3.1/PCB_PCB_Sesame-Distro-Board-V3.1.json`, with JLCPCB 2-layer
   design rules set in `kicad/sesame-distro-v3.2.kicad_pro`.
 - `kicad/drc-baseline.json`: DRC of the unchanged import (1090 items, most of
-  them silkscreen and via size). `kicad/drc-current.json`: DRC of the board now.
+  them silkscreen and via size). `kicad/drc-current.json`: DRC of the board now
+  (399 items, none of them copper: silkscreen, courtyards, the U8 footprint keep-out,
+  paste margins, USBC1's own pad-to-hole, starved thermals on pads joined by tracks).
 - `scripts/`: the edits to the V3.1 board as scripts, so they can be read, rerun
   and changed (see "Buck stage re-layout" below).
 - `BOM_Sesame-Distro-Board-V3.2.csv`: the V3.1 BOM with the V3.2 changes (C12/C13,
@@ -40,7 +42,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | fixed: 2.2 µF 25 V X5R 0402, Samsung CL05A225KA5NUNC ([LCSC C307418](https://www.lcsc.com/product-detail/C307418.html)); C20 is the buck's bulk input cap now | BOM + pad nets |
 | 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | fixed: every via at least 0.5/0.3, see "Via resize" below | DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width before |
 | 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | fixed (step 2 and `scripts/clear_step.sh`, see "Clearance and edge" below); 2 hole-clearance items left inside the USBC1 footprint | DRC |
-| 5 | Silkscreen overlaps copper and other silk (≈400 items) | cosmetic | Clean up last |
+| 5 | Silkscreen overlaps copper and other silk (≈400 items) | reduced: see "Silkscreen" below; about 260 cosmetic items left | |
 | 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
 | 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
@@ -142,3 +144,18 @@ tracks by a USBC1 NPTH, 2 inside the USBC1 footprint), clearance 4 → 2. No new
 DRC 598 → 580: copper-to-edge 13 → 0, clearance 2 → 0, hole clearance 5 → 2. No new
 item, no net split. The 2 left are USBC1's own GND pads (A1B12, B1A12) at 0.244 mm
 from its own locating holes, as the footprint is drawn.
+
+## Silkscreen (#5)
+
+`scripts/silk_cleanup.py`:
+
+- The Value fields are hidden. The import printed every part value, for example
+  "HX PH254-01-03-Z-L11.5 pcb pin header" on each servo header. References stay.
+- Silk text is raised to 0.8 mm where the bigger text stays clear of pads and other
+  text. 14 labels stay at 0.6 or 0.72 mm, mostly the U6 header pin labels.
+- 51 outline pieces that ran over other parts' pads are removed. Most were left by the
+  buck re-layout.
+- The logo reads V3.2.
+
+DRC 580 → 399. Silk over copper 199 → 77 and silk overlap 199 → 180 (most of what is
+left is reference text over dense 0402 parts). Copper is unchanged.
