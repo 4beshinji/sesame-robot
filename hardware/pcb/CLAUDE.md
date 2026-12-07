@@ -56,7 +56,7 @@ tools/kicad-docker python3 tools/edge_pull.py IN.kicad_pcb OUT.kicad_pcb --width
 tools/kicad-docker python3 distro-v3.2/scripts/set_values.py IN.kicad_pcb OUT.kicad_pcb
 tools/kicad-docker python3 distro-v3.2/scripts/silk_cleanup.py IN.kicad_pcb OUT.kicad_pcb
 
-# V3.2 step 6: mounting holes to 2.2 mm, screw-head keep-out, IO45 off the front there
+# V3.2 step 6: mounting holes to 2.1 mm, screw-head keep-out, IO45 off the front there
 distro-v3.2/scripts/mount_step.sh IN.kicad_pcb OUT.kicad_pcb
 
 # Board against the frame and top cover of the STEP model (build123d, on the host; from the repo root)

@@ -47,7 +47,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
 | 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
 | 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | replaced: 100 nF 50 V X7R 0402, Walsin 0402B104K500CT ([LCSC C152814](https://www.lcsc.com/product-detail/C152814.html)), a JLCPCB basic part | |
-| 10 | Mounting holes 2.032 mm NPTH: about the M2 screw's own diameter, and IO45 ran under the screw head (1.33 mm from the lower hole) | fixed: holes 2.2 mm, front-copper keep-out of 2.2 mm radius, IO45 moved to the back; see "Mounting holes" below | `hardware/cad/tools/pcb_frame_fit.py` |
+| 10 | Mounting holes 2.032 mm NPTH: about the M2 screw's own diameter, and IO45 ran under the screw head (1.33 mm from the lower hole) | fixed: holes 2.1 mm, front-copper keep-out of 2.2 mm radius, IO45 moved to the back; see "Mounting holes" below | `hardware/cad/tools/pcb_frame_fit.py` |
 
 ## Tools
 
@@ -178,8 +178,11 @@ Internal-Frame. `hardware/cad/tools/pcb_frame_fit.py` (build123d, see
 
 `scripts/mount_step.sh` (`scripts/mount_holes.py`, then `tools/bridge_net.py`):
 
-- Both holes 2.032 -> 2.2 mm (M2 close clearance). 0.45 mm of board is left between
-  each hole and the edge.
+- Both holes 2.032 -> 2.1 mm, so an M2 screw clears them at the -0.08 mm drill
+  tolerance. 0.50 mm of board is left between each hole and the edge, about 0.16 mm
+  at worst-case JLCPCB tolerances (outline ±0.2, drill +0.13, position ±0.075); V3.1
+  had 0.54 mm. 2.2 mm was rejected: 0.45 mm, about 0.11 mm at worst case. The
+  top cover wall is 0.4-0.5 mm past the board edge there, so the outline cannot grow.
 - A front-copper rule area (no tracks or vias) of radius 2.2 mm round each hole for the
   screw head (4.0 mm pan head). Pads and the GND pour may stay: LED1.1 (GND) is just
   outside the head.

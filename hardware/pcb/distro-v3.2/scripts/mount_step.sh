@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # V3.2 step 6: mounting holes for M2 self-tapping screws into the frame.
 # Run from hardware/pcb:  distro-v3.2/scripts/mount_step.sh IN.kicad_pcb OUT.kicad_pcb
-#  1. mount_holes.py: holes to 2.2 mm, screw-head keep-out on the front, IO45 cut there
+#  1. mount_holes.py: holes to 2.1 mm, screw-head keep-out on the front, IO45 cut there
 #  2. tools/bridge_net.py: IO45 (U6.10 side) back to U1.26 on the back, off the keep-out
 set -euo pipefail
 in=$1 out=$2

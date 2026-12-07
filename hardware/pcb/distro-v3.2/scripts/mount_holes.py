@@ -7,7 +7,10 @@ The two NPTH at the USB end (182.835, 93.489 / 97.807) sit on the Internal-Frame
 position is kept. The frame's other pilot holes under the board fall on the S0 header,
 Q_USB, the U6 header and the ESP32 antenna keep-out, so no hole is added.
 
-- Both holes 2.032 -> 2.2 mm (M2 close clearance, ISO 273 fine).
+- Both holes 2.032 -> 2.1 mm: an M2 screw clears it even at JLCPCB's -0.08 mm drill
+  tolerance (2.02 mm), and 0.50 mm of board is left to the edge (2.2 mm would leave 0.45,
+  about 0.11 mm at worst-case outline, drill and position tolerance). The cover wall is
+  0.4-0.5 mm past the board edge there, so the outline cannot grow to make up for it.
 - A front-copper keep-out (tracks and vias) of radius 2.2 mm round each hole, the
   screw head (pan head, 4.0 mm) plus margin. Pads and the GND pour stay allowed:
   LED1.1 (GND) is 2.19 mm away and the screw floats in plastic.
@@ -24,7 +27,7 @@ import pcbnew
 
 mm, MM = pcbnew.FromMM, pcbnew.ToMM
 HOLES = [(182.835, 93.489), (182.835, 97.807)]
-DRILL = 2.2
+DRILL = 2.1
 KEEPOUT_R = 2.2
 
 
