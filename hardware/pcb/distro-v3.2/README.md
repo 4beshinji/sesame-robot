@@ -47,6 +47,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
 | 9 | Buck power copper was 0.2 mm (U2 VIN and PH feed) and 0.5 mm (5V_SERVO); compensation parts C6/R14 were 12 mm from U2; R2 sensed 5 V at the servo header through a trunk under U2 | fixed: zones for VIN, PH and the hot-loop GND, 0.6 mm 5V_SERVO feeds, all feedback parts under U2 pins 5 to 7, sense at L1 | |
 | 6 | C3152552 (100 nF, C11/C_MUX1-3) has no price in the BOM, may be unavailable | replaced: 100 nF 50 V X7R 0402, Walsin 0402B104K500CT ([LCSC C152814](https://www.lcsc.com/product-detail/C152814.html)), a JLCPCB basic part | |
+| 10 | Mounting holes 2.032 mm NPTH: about the M2 screw's own diameter, and IO45 ran under the screw head (1.33 mm from the lower hole) | fixed: holes 2.2 mm, front-copper keep-out of 2.2 mm radius, IO45 moved to the back; see "Mounting holes" below | `hardware/cad/tools/pcb_frame_fit.py` |
 
 ## Tools
 
@@ -159,3 +160,33 @@ from its own locating holes, as the footprint is drawn.
 
 DRC 580 → 399. Silk over copper 199 → 77 and silk overlap 199 → 180 (most of what is
 left is reference text over dense 0402 parts). Copper is unchanged.
+
+## Mounting holes (#10)
+
+The board is held by two M2 self-tapping screws at the USB end into the
+Internal-Frame. `hardware/cad/tools/pcb_frame_fit.py` (build123d, see
+`../../cad/tools/`) reads `hardware/cad/Sesame-ESP32-v122.step` and checks the fit:
+
+- The frame top has 1.75 mm pilot holes; the pair at model (62.363, -9.643) and
+  (62.363, -5.325) is 4.318 mm apart, the same as the board's two holes, so the hole
+  position is kept.
+- Placed on that pair, the board sits inside the top cover's opening with 0.27 mm to
+  the cover at the closest point and no overlap with the frame; USBC1 faces the cover's
+  cut-out.
+- The frame's other pilot holes under the board fall on the S0 header, Q_USB, the U6
+  header and the ESP32 antenna keep-out, so no hole is added.
+
+`scripts/mount_step.sh` (`scripts/mount_holes.py`, then `tools/bridge_net.py`):
+
+- Both holes 2.032 -> 2.2 mm (M2 close clearance). 0.45 mm of board is left between
+  each hole and the edge.
+- A front-copper rule area (no tracks or vias) of radius 2.2 mm round each hole for the
+  screw head (4.0 mm pan head). Pads and the GND pour may stay: LED1.1 (GND) is just
+  outside the head.
+- IO45 left the front: its via at (176.388, 96.03) and the two front tracks past the
+  lower hole are removed, and a back route with one via at (183.37, 100.63) joins
+  the edge run. The bottom GND pour around the holes, cut off by this route and with no
+  pad in it, is gone; the front GND pour there stays.
+
+Checks: no net split, pad map unchanged (apart from C20), DRC 399 -> 399 with no new item.
+

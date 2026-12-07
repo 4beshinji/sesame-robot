@@ -1,8 +1,10 @@
 # PCB work with Claude
 
 KiCad is not installed on the host and there is no sudo. KiCad 10 runs from the
-official Docker image through `tools/kicad-docker`, which mounts the current
-directory at `/w`. Pass paths relative to the current directory.
+official Docker image (`docker pull kicad/kicad:10.0`) through `tools/kicad-docker`,
+which mounts the current directory at `/w`. Pass paths relative to the current directory.
+`inkscape` on the host is a Flatpak (`flatpak install --user flathub org.inkscape.Inkscape`)
+behind a `~/.local/bin/inkscape` wrapper that runs it with `--filesystem=host --filesystem=/tmp`.
 
 Run these from `hardware/pcb/`:
 
@@ -53,6 +55,12 @@ tools/kicad-docker python3 tools/edge_pull.py IN.kicad_pcb OUT.kicad_pcb --width
 # V3.2 steps 4 and 5: part values to the V3.2 BOM; silkscreen cleanup
 tools/kicad-docker python3 distro-v3.2/scripts/set_values.py IN.kicad_pcb OUT.kicad_pcb
 tools/kicad-docker python3 distro-v3.2/scripts/silk_cleanup.py IN.kicad_pcb OUT.kicad_pcb
+
+# V3.2 step 6: mounting holes to 2.2 mm, screw-head keep-out, IO45 off the front there
+distro-v3.2/scripts/mount_step.sh IN.kicad_pcb OUT.kicad_pcb
+
+# Board against the frame and top cover of the STEP model (build123d, on the host; from the repo root)
+bash hardware/cad/tools/run.sh hardware/cad/tools/pcb_frame_fit.py fit.png
 
 # Input ripple of U2, V3.1 against V3.2 (ngspice in the container)
 python3 -I distro-v3.2/sim/buck_input.py
