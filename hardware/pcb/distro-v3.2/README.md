@@ -35,7 +35,7 @@ Check these against the live [JLCPCB capabilities page](https://jlcpcb.com/capab
 | 1 | GND island with no via: D1.2 (buck catch diode), C19.2, C_MUX1.1, R12.1 are cut off from GND | fixed by the buck re-layout (#7): D1.2 now sits in the hot-loop GND zone with C20 and U2, stitched to the bottom pour | `tools/net_islands.py` shows two GND groups; the bottom layer under the island is all signal traces, so a single stitching via does not fit. Needs local rerouting. See [issue #77](https://github.com/dorianborian/sesame-robot/issues/77) |
 | 2 | C12, C13 (VSYS to GND) are 6.3 V parts (CL05A106MQ5NUNC) on a rail that sees up to 12 V | confirmed (BOM + pad nets) | Change to 25 V or higher parts |
 | 3 | 97 vias at 0.2/0.3 mm and 16 at 0.375/0.55 mm: outside JLCPCB's standard 2-layer process | fixed: every via at least 0.5/0.3, see "Via resize" below | DRC: 106 via_diameter, 97 drill_out_of_range, 122 annular_width before |
-| 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | confirmed (DRC) | |
+| 4 | 14 copper clearance errors below 0.127 mm, 13 copper-to-edge errors below 0.2 mm | fixed (step 2 and `scripts/clear_step.sh`, see "Clearance and edge" below); 2 hole-clearance items left inside the USBC1 footprint | DRC |
 | 5 | Silkscreen overlaps copper and other silk (≈400 items) | cosmetic | Clean up last |
 | 7 | TPS54531 (U2) has no input capacitor near VIN/GND: the nearest VSYS caps are C13 (≈13 mm) and C12 (≈17 mm), against the datasheet layout rule. The D1 ground return is also long | fixed: buck re-layout, see below | |
 | 8 | VBAT_RAW ran ≈45 mm at 0.5 mm, under U2, from H3 to Q_BAT | fixed: 9 mm at 0.8 mm on the bottom layer | |
@@ -121,3 +121,20 @@ Left as it was (for later steps or a later pass):
 Checks: no net split, pad map unchanged (apart from C20); DRC 936 → 598. All via
 size, annular, drill and hole-to-hole items are gone, hole clearance 101 → 5 (3 VBUS
 tracks by a USBC1 NPTH, 2 inside the USBC1 footprint), clearance 4 → 2. No new item.
+
+## Clearance and edge (#4)
+
+`scripts/clear_step.sh`:
+
+- `scripts/clear_fix.py`:
+  - GATE_USB under Q_BAT 0.01 mm up, clear of Q_BAT pads 1-4.
+  - A GND stub by BOOT.1 0.02 mm shorter.
+  - VBUS from USBC1.B4A9 bent round the USBC1 locating hole. The top stub is now
+    0.3 mm wide for 0.9 mm.
+- `tools/edge_pull.py` pulls edge tracks in to 0.2 mm from the board edge. The tracks
+  squeezed between the edge and a pad row are narrowed first: IO0 to 0.15 mm by R5,
+  and IO1, IO3 and USB_D+ to 0.18 mm along the U6 header.
+
+DRC 598 → 580: copper-to-edge 13 → 0, clearance 2 → 0, hole clearance 5 → 2. No new
+item, no net split. The 2 left are USBC1's own GND pads (A1B12, B1A12) at 0.244 mm
+from its own locating holes, as the footprint is drawn.

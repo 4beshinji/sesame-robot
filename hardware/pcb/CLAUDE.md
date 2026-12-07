@@ -37,6 +37,23 @@ tools/kicad-docker python3 tools/find_space.py BOARD R9 163 94 172 102 --near U7
 tools/kicad-docker python3 distro-v3.2/scripts/buck_relayout.py IN.kicad_pcb distro-v3.2/kicad/work.kicad_pcb
 distro-v3.2/scripts/route_buck.sh distro-v3.2/kicad/work.kicad_pcb distro-v3.2/kicad/routed.kicad_pcb   # ~10 min
 
+# V3.2 step 2: all vias to 0.5/0.3 (resize, dogleg, shove, hand fixes, local routes; ~1.5 h)
+distro-v3.2/scripts/via_step.sh distro-v3.2/kicad/IN.kicad_pcb distro-v3.2/kicad/vias.kicad_pcb
+
+# Resize vias; move or dogleg the ones that then break a rule; report the rest
+tools/kicad-docker python3 tools/resize_vias.py IN.kicad_pcb OUT.kicad_pcb --check-all --reach 1.0 --dogleg 1.5
+
+# Make room for vias at X,Y by sliding or jogging the tracks in their way
+tools/kicad-docker python3 tools/shove_via.py IN.kicad_pcb OUT.kicad_pcb --reach 0.4 --why 155.05,109.87
+
+# V3.2 step 3: clearance fixes and tracks pulled in from the board edge
+distro-v3.2/scripts/clear_step.sh IN.kicad_pcb OUT.kicad_pcb
+tools/kicad-docker python3 tools/edge_pull.py IN.kicad_pcb OUT.kicad_pcb --width 0.18 IO1 IO3
+
+# V3.2 steps 4 and 5: part values to the V3.2 BOM; silkscreen cleanup
+tools/kicad-docker python3 distro-v3.2/scripts/set_values.py IN.kicad_pcb OUT.kicad_pcb
+tools/kicad-docker python3 distro-v3.2/scripts/silk_cleanup.py IN.kicad_pcb OUT.kicad_pcb
+
 # Input ripple of U2, V3.1 against V3.2 (ngspice in the container)
 python3 -I distro-v3.2/sim/buck_input.py
 
@@ -59,5 +76,12 @@ Notes:
   only (not at copper already joined to it), `--avoid X0 Y0 X1 Y1 F|B|FB` keep-out box
   (repeatable), `--solid-priority` (zones below it are pours that refill, not
   obstacles). It keeps clearance, hole clearance, hole-to-hole and edge rules.
+- A board copy needs its `.kicad_pro` next to it (same base name): without it DRC and
+  `pcbnew` run with zero clearances and every check passes.
+- A 0.5/0.3 via needs 0.40 mm from its centre to other copper, not 0.38: the hole
+  clearance (0.254 from the drill) is the larger rule.
+- `PCB_TRACK.GetStart()` / `GetEnd()` return live references: copy a point
+  (`pcbnew.VECTOR2I(p.x, p.y)`) before moving the track, or the saved point moves too.
+  Board items are not hashable; key them by `m_Uuid.AsString()`.
 - Circuit simulation: `ngspice` is in the container (`tools/kicad-docker ngspice -b deck.cir`).
   It checks part values (caps, buck loop), not layout.
