@@ -1,4 +1,7 @@
-# Sesame Distro Board V3.2 (work in progress)
+# Sesame Distro Board V3.2, KiCad fork (work in progress)
+
+This is the fork's own board. It is not upstream's Distro Board V3.2, which is a separate
+redesign in `../distro-v3.2`: their fabrication files, BOMs and parts are not interchangeable.
 
 V3.2 is a fix of the V3.1 board (`../distro-v3.1`). The V3.1 EasyEDA Standard
 design was imported into KiCad 10, and the work continues in KiCad because KiCad

@@ -18,7 +18,7 @@ Q_USB, the U6 header and the ESP32 antenna keep-out, so no hole is added.
   (176.388, 96.03) to the edge run at (183.754, 100.729), and that via, are removed here;
   tools/bridge_net.py routes it back on the back (see mount_step.sh).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/mount_holes.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/mount_holes.py IN.kicad_pcb OUT.kicad_pcb
 """
 import math
 import sys

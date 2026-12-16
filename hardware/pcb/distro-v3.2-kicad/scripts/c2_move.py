@@ -15,7 +15,7 @@ The VIN zone (VSYS, top, around U2 pin 2 and C20) reached Q_USB's drain pad (pin
 VSYS feed from USB and, through the pour, from the battery FET) by 0.15 mm only: its
 right edge moves from x 153.75 to 154.6, well into the pad.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/c2_move.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/c2_move.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

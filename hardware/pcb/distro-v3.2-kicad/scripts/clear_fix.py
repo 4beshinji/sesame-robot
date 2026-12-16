@@ -9,7 +9,7 @@
   (0.9 mm) goes 0.3 mm wide and bends round the hole; the bottom diagonal from the via at
   (175.74, 100.78) ends further from the hole and joins the via with a short link.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/clear_fix.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/clear_fix.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

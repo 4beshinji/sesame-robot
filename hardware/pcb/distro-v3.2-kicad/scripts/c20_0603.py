@@ -5,7 +5,7 @@ C20's 0805 body (1.25 mm) sat in a 1.21 mm gap between U2's and Q_USB's nominal 
 (kicad-happy PM-001). An 0603 body is 0.8 mm wide. Same centre and rotation; the VIN and
 hot-loop GND zones refill onto the smaller pads.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/c20_0603.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/c20_0603.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

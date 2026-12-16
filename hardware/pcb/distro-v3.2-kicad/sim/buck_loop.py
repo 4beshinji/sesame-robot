@@ -16,7 +16,7 @@ with the output capacitors and He the current loop's sampling double pole at fsw
 The load step is an ngspice run of the averaged model (inductor current = gm_ps x COMP
 voltage, EA as a gm stage into the compensator), 0.5 A -> 3 A in 1 us: dip and recovery.
 
-  python3 -I distro-v3.2/sim/buck_loop.py     (from hardware/pcb)
+  python3 -I distro-v3.2-kicad/sim/buck_loop.py     (from hardware/pcb)
 """
 import cmath
 import math

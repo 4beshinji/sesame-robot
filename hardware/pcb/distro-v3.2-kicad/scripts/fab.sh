@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # V3.2 fabrication files for JLCPCB: Gerbers + drill (zip), pick-and-place, BOM.
-# Run from hardware/pcb:  distro-v3.2/scripts/fab.sh
-# Writes distro-v3.2/Gerber_Sesame-Distro-Board-V3.2.zip,
-#        distro-v3.2/PickAndPlace_Sesame-Distro-Board-V3.2.csv (V3.1 format, see pnp.py),
-#        distro-v3.2/BOM_JLCPCB_Sesame-Distro-Board-V3.2.csv (Comment, Designator, Footprint, LCSC)
-# and a PNG of every layer in distro-v3.2/kicad/render/fab/ for checking by eye.
+# Run from hardware/pcb:  distro-v3.2-kicad/scripts/fab.sh
+# Writes distro-v3.2-kicad/Gerber_Sesame-Distro-Board-V3.2.zip,
+#        distro-v3.2-kicad/PickAndPlace_Sesame-Distro-Board-V3.2.csv (V3.1 format, see pnp.py),
+#        distro-v3.2-kicad/BOM_JLCPCB_Sesame-Distro-Board-V3.2.csv (Comment, Designator, Footprint, LCSC)
+# and a PNG of every layer in distro-v3.2-kicad/kicad/render/fab/ for checking by eye.
 set -euo pipefail
-D=distro-v3.2
+D=distro-v3.2-kicad
 K=$D/kicad
 B=$K/sesame-distro-v3.2.kicad_pcb
 W=$K/fab-work
@@ -22,7 +22,7 @@ rm -f "$D/Gerber_Sesame-Distro-Board-V3.2.zip"
 (cd "$W/gerber" && zip -q -X "../../../Gerber_Sesame-Distro-Board-V3.2.zip" ./*.g?? ./*.gm1 ./*.drl)
 
 # pick-and-place from V3.1's (JLCPCB-proven rotations), moved by what V3.2 changed
-git show 7cf7c41:hardware/pcb/$K/sesame-distro-v3.2.kicad_pcb > "$W/import.kicad_pcb"
+git show 7cf7c41:hardware/pcb/distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb > "$W/import.kicad_pcb"
 cp "$K/sesame-distro-v3.2.kicad_pro" "$W/import.kicad_pro"
 kd python3 $D/scripts/pnp.py "$W/import.kicad_pcb" "$B" \
   distro-v3.1/PickAndPlace_PCB_Sesame-Distro-Board-V3.1.csv "$D/PickAndPlace_Sesame-Distro-Board-V3.2.csv"

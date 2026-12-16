@@ -12,7 +12,7 @@ slot and draws IO45 through it:
 - IO45: via at the end of its west half, down between 3V3 and the battery track,
   under the VBAT via, then north-east to its east half's via at (160.51, 95.39)
 
-  tools/kicad-docker python3 distro-v3.2/scripts/io45_crossing.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/io45_crossing.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

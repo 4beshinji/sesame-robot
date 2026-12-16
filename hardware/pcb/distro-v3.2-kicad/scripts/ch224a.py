@@ -10,7 +10,7 @@ C10 (1 uF on pin 1) is 25 V since step 13, so VBUS directly on it is fine. Pins 
 and 10 stay open (CFG2/CFG3 may float in single-resistor mode).
 BOM: U8 CH224A (LCSC C42459160); R4, R8 0 ohm 0402WGF0000TCE (C17168, basic).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/ch224a.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/ch224a.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

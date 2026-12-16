@@ -13,7 +13,7 @@
 - The "V3.1" in the logo (four silk polygons right of the face) becomes a "V3.2" text
   of the same height. Run once: on a board that already says V3.2 it does nothing.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/silk_cleanup.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/silk_cleanup.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

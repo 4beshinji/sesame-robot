@@ -8,7 +8,7 @@
   (Walsin 0402B104K500CT, LCSC C152814; C307331 since step 13).
 - C20 already reads "10uF 25V".
 
-  tools/kicad-docker python3 distro-v3.2/scripts/set_values.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/set_values.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

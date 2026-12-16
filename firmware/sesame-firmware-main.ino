@@ -109,9 +109,10 @@ Servo servos[8];
 // Lolin S2 Mini Pinout
 const int servoPins[8] = {1, 2, 4, 6, 8, 10, 13, 14};
 
-// Battery monitor. Distro Board V3.2 (use the V3 pins above) has the battery voltage
-// divided by 4.03 on IO3 (R18 100k / R19 33k): set BATTERY_SENSE_PIN to 3 there.
-// -1 turns it off (V1/V2/V3.1 boards and the S2 Mini have no battery sense).
+// Battery monitor. The fork's KiCad V3.2 board (hardware/pcb/distro-v3.2-kicad, use the
+// V3.2 pins above) has the battery voltage divided by 4.03 on IO3 (R18 100k / R19 33k):
+// set BATTERY_SENSE_PIN to 3 there. -1 turns it off: upstream's V3.2 (distro-v3.2), the
+// V1/V2/V3.1 boards and the S2 Mini have no battery sense.
 // When the filtered voltage stays under BATTERY_SLEEP_VOLTS for BATTERY_LOW_MS, the
 // robot shows the sleepy face and goes to deep sleep (wakes on reset or power cycle).
 // The board itself cuts the servo supply at 5.77 V; this stops the ESP32's drain too.

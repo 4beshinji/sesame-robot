@@ -26,7 +26,7 @@ from build123d import Box, GeomType, Polyline, Pos, Vector, extrude, import_step
 
 ROOT = Path(__file__).resolve().parents[3]
 STEP = ROOT / "hardware/cad/Sesame-ESP32-v122.step"
-BOARD = ROOT / "hardware/pcb/distro-v3.2/kicad/sesame-distro-v3.2.kicad_pcb"
+BOARD = ROOT / "hardware/pcb/distro-v3.2-kicad/kicad/sesame-distro-v3.2.kicad_pcb"
 PILOT = 1.75  # frame pilot hole for the M2 self-tapping screws
 PCB_T = 1.6
 

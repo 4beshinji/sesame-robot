@@ -12,7 +12,7 @@ position files (the bare test pads) are left out.
 The frame, checked on every part of the import: Mid X = x - 120, Mid Y = 110 - y (mm),
 Rotation = KiCad orientation (0..360).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/pnp.py IMPORT.kicad_pcb BOARD.kicad_pcb \
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/pnp.py IMPORT.kicad_pcb BOARD.kicad_pcb \
       ../distro-v3.1/PickAndPlace_PCB_Sesame-Distro-Board-V3.1.csv OUT.csv
 """
 import csv

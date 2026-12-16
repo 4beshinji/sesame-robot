@@ -11,7 +11,7 @@ JLCPCB order, each a $3 loading fee in Economic PCBA:
   preferred: no fee). VOUT 5.76 V within about 1.5 %.
 Only C2, C7 and C18 change value on the board.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/jlc_basic.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/jlc_basic.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

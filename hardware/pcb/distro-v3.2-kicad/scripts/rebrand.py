@@ -5,7 +5,7 @@ V3.1 carries the upstream author's name for the board and URL ("SESAME DISTRO",
 "www.doriantodd.com"). Apache 2.0 grants no right to those names (section 6), so a board
 sold from this fork carries its own: same place, size and justification.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/rebrand.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/rebrand.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

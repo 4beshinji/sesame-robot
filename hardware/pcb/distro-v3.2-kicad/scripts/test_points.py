@@ -7,7 +7,7 @@ room to other-net copper and holes (at least the board's clearance); GND takes t
 via nearest to the VSYS pad. Pads are excluded from the BOM and position files; the net
 name is printed next to each on the bottom silkscreen.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/test_points.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/test_points.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

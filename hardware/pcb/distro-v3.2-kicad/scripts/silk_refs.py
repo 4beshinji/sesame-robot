@@ -16,7 +16,7 @@ BOOT and RST go first, beside their button (not on it), and may touch their own 
 and come to 0.03 mm of the board edge (BOOT sits against the top edge). A reference with no clear place is hidden (it stays on the
 fab layer and in the BOM / pick-and-place, which is what assembly uses).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/silk_refs.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/silk_refs.py IN.kicad_pcb OUT.kicad_pcb
 """
 import math
 import re

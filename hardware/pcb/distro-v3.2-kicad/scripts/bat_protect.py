@@ -15,9 +15,9 @@ C8/C9 at a 10 V rating.
 Each new part is placed at X Y ROT given on the command line (from tools/find_space.py);
 routing is done afterwards with tools/bridge_net.py (see bat_step.sh).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/bat_protect.py IN.kicad_pcb OUT.kicad_pcb \
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/bat_protect.py IN.kicad_pcb OUT.kicad_pcb \
       R16=X,Y,ROT R17=... R18=... R19=... C21=...
-  tools/kicad-docker python3 distro-v3.2/scripts/bat_protect.py --finish BOARD.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/bat_protect.py --finish BOARD.kicad_pcb
 
 --finish, after routing: the IO3 sense line cuts the bottom GND pour, so a GND via at
 (166.62, 98.30) rejoins the USB-C side; R19 pad 2 and USBC1 pad 1, whose spokes the new

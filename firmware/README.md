@@ -11,7 +11,7 @@ This document provides technical information on the firmware architecture, contr
 
 - [How to Flash the Firmware](#how-to-flash-the-firmware)
 - [Network Configuration](#network-configuration--connectivity)
-- [Battery Monitor (Distro Board V3.2)](#battery-monitor-distro-board-v32)
+- [Battery Monitor (KiCad Fork V3.2 Board)](#battery-monitor-kicad-fork-v32-board)
 - [API Reference](#api-reference)
   - [Legacy Web Endpoints](#legacy-web-endpoints)
   - [JSON API](#json-api-recommended-for-network-clients)
@@ -274,11 +274,12 @@ The scrolling text includes:
 - mDNS hostname
 - Captive portal instructions
 
-## Battery Monitor (Distro Board V3.2)
+## Battery Monitor (KiCad Fork V3.2 Board)
 
-Distro Board V3.2 has the battery voltage, divided by 4.03 (R18 100k / R19 33k), on IO3.
+The fork's KiCad V3.2 board (`hardware/pcb/distro-v3.2-kicad`, not upstream's Distro Board V3.2)
+has the battery voltage, divided by 4.03 (R18 100k / R19 33k), on IO3.
 The board also stops the servo supply by itself below 5.77 V, but the ESP32 keeps running
-from the battery. To let the firmware stop that drain, use the Distro Board V3 pins and set:
+from the battery. To let the firmware stop that drain, use the Distro Board V3.2 pins and set:
 
 ```cpp
 #define BATTERY_SENSE_PIN 3
@@ -362,7 +363,7 @@ GET /api/status
 ```
 
 `networkIP` is present only when connected to a network, `batteryVolts` only when the
-battery monitor is on (see [Battery Monitor](#battery-monitor-distro-board-v32)).
+battery monitor is on (see [Battery Monitor](#battery-monitor-kicad-fork-v32-board)).
 
 #### Send Commands
 

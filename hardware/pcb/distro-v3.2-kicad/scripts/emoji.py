@@ -5,7 +5,7 @@ The face art is seven silk polygons between "TANGLETETRA" and the URL (x 167.9 t
 175.9, y 93.1 to 95.1). Each new face is drawn in silk: a 2.0 mm circle (0.15 mm line,
 JLCPCB's minimum), two filled five-point stars for eyes and a filled open grin.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/emoji.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/emoji.py IN.kicad_pcb OUT.kicad_pcb
 """
 import math
 import sys

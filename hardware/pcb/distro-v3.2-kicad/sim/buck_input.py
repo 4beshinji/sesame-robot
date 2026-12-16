@@ -10,7 +10,7 @@ voltage behind a resistance and an inductance.
 Writes one deck per case to sim/out/, runs ngspice in the KiCad container, and
 prints VIN ripple, the worst spike, and the RMS current of each capacitor.
 
-  python3 -I distro-v3.2/sim/buck_input.py     (from hardware/pcb)
+  python3 -I distro-v3.2-kicad/sim/buck_input.py     (from hardware/pcb)
 
 All parasitics are estimates; see the PARTS and PATHS tables. The point is the
 difference between the two layouts, not absolute numbers.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # V3.2 buck re-layout, step 2 of 2: route what buck_relayout.py left open.
-# Run from hardware/pcb:  distro-v3.2/scripts/route_buck.sh IN.kicad_pcb OUT.kicad_pcb
+# Run from hardware/pcb:  distro-v3.2-kicad/scripts/route_buck.sh IN.kicad_pcb OUT.kicad_pcb
 # Power first (wide, needs the corridors), then the signals moved out of its way.
 # Signals stay off the bottom layer under the buck: that copper is the GND return
 # joining U2's thermal vias to the hot-loop stitching vias.
@@ -35,6 +35,6 @@ whole 3V3                     --width 0.35 --margin 12 "${NOBUCK[@]}"
 whole IO9                     --width 0.15 --margin 12 "${NOBUCK[@]}"
 r "SS U2.4 -> C3"             U2.4  --to C3.2    --width 0.15 --margin 10 "${NOBUCK[@]}"
 # IO45 has no free path left: hand-drawn crossing under the battery via (see the script)
-tools/kicad-docker python3 distro-v3.2/scripts/io45_crossing.py "$out" "$out" 2>&1 | grep -v -e Font -e "memory leak"
+tools/kicad-docker python3 distro-v3.2-kicad/scripts/io45_crossing.py "$out" "$out" 2>&1 | grep -v -e Font -e "memory leak"
 whole GND                     --width 0.3 --margin 10  # anything the signal routes cut off
 whole 5V_SERVO                --width 0.6 --margin 16 --via 0.6 0.3

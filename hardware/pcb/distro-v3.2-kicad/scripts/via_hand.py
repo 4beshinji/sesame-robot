@@ -14,7 +14,7 @@
 - GND via at (143.40, 113.20), between EN and IO1, is removed with its tracks; C5.2,
   which it fed, gets a new route (tools/bridge_net.py, in via_step.sh).
 
-  tools/kicad-docker python3 distro-v3.2/scripts/via_hand.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/via_hand.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 

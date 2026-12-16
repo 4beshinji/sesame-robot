@@ -17,7 +17,7 @@ What it does:
 - Adds solid top-layer zones: VIN (VSYS), hot-loop GND (C20 to D1 anode), PH
   (U2 pin 8 to L1 and D1), plus thermal vias in U2's pad and GND stitching vias.
 
-  tools/kicad-docker python3 distro-v3.2/scripts/buck_relayout.py IN.kicad_pcb OUT.kicad_pcb
+  tools/kicad-docker python3 distro-v3.2-kicad/scripts/buck_relayout.py IN.kicad_pcb OUT.kicad_pcb
 """
 import sys
 
