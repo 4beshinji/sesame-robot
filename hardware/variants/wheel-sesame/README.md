@@ -1,4 +1,4 @@
-# Wheel-Sesame: 足先4輪バリアント (設計案、未製作、足先のCADあり)
+# Wheel-Sesame: 足先4輪バリアント (設計案、未製作、全筐体のCADあり)
 
 原型の8サーボ脚に、足先ごとの独立駆動輪、エンコーダ、IMU、電源監視を足す。
 価格と在庫は未確認。寸法は `hardware/cad/Sesame-ESP32-v122.step` の実測値。
@@ -88,16 +88,16 @@ S2 Mini #2 (新規ファーム): 車輪PWM x8、エンコーダ x4、IMU、INA22
 | SSD1306 OLED | 1 | `0.96 SSD1306 I2C 4pin` | 128x64、I2C |
 | N20 エンコーダ付 | 5 | `N20 encoder gear motor 6V 150RPM` | 失速電流1 A以下、3 mm D軸、A/B相、エンコーダが3.3V動作、予備1 |
 | 車輪 | 4 | `N20 rubber wheel 32mm 3mm D shaft` | 外径32 mm、幅8 mm以下 |
-| DRV8833モジュール | 3 | `DRV8833 module` | 裏に放熱パッドのある品 (PWPは1.5 A RMS、PWは0.5 A)、予備1 |
+| DRV8833モジュール | 3 | `DRV8833 module` | 18.5 x 18 mm以下。裏に放熱パッドのある品 (PWPは1.5 A RMS、PWは0.5 A)、予備1 |
 | IMU | 1 | `ICM42688P module I2C` | 3.3V |
 | INA226 | 1 | `INA226 module R010` | **シャントR010 (約8 A)。R100品は約0.8 Aまで** |
-| 5V buck | 1 | `5V 6A UBEC 2S` | 連続5 A以上、入力6-8.4Vで5Vを維持 |
-| 2S LiPo | 1 | 国内RC店 | 1000 mAh前後、25C以上 |
+| 5V buck | 1 | `5V 6A UBEC 2S` | 47 x 24 x 9 mm以下、連続5 A以上、入力6-8.4Vで5Vを維持 |
+| 2S LiPo | 1 | 国内RC店 | 1000 mAh前後、25C以上、**73 x 36 x 18.5 mm以下** |
 | **2Sバランス充電器** | 1 | 国内RC店 | 元BOMに欠落 |
 | **LiPo低電圧アラーム** | 1 | `LiPo voltage alarm 1-8S` | 元BOMに欠落 |
 | **ヒューズ+ホルダ** | 1 | `mini blade fuse holder 7.5A` | 元BOMに欠落。電池の直近に入れる |
 | 主電源スイッチ | 1 | `KCD1 rocker switch` | DC 7 A以上に耐えるもの。不足ならMOSFETスイッチ |
-| 電解コンデンサ | 3 | `1000uF 16V low ESR` | サーボ5V x1、VM x2 |
+| 電解コンデンサ | 3 | `1000uF 16V low ESR` | φ10 x 20 mm以下。サーボ5V x1、VM x2 |
 | 100 nF | 10 | `104 ceramic capacitor` | モータ端子とVM |
 | JST-GH 6pin | 5組 | `JST GH 1.25 6pin cable` | M+、M-、3V3、GND、A、B。GHは定格1 A/極 |
 | XT30 | 3組 | `XT30 connector` | |
@@ -122,12 +122,54 @@ S2 Mini #2 (新規ファーム): 車輪PWM x8、エンコーダ x4、IMU、INA22
 - #1からの指令が途絶えたら、#2が車輪を止める。
 - USB接続時に、USBの5Vと5V buckを同時に給電しない。
 
-## 搭載
+## 筐体 (未印刷、未試験)
 
-- 標準の電池室は14500パック (51.2 x 16.3 x 28.4 mm) 用。RC用の2S LiPoは入らない見込み。
-- 上カバーは外寸79.2 x 37.4 x 38.2 mmで、OLEDとスイッチも入る。追加基板用に背の高い
-  カバーか荷台が要る。
-- 車輪化後の腹下は約41 mm。LiPoは腹下トレイに置くと重心が下がる。
+<img src="../../printing/assets/wheel-body-preview.png" alt="wheel-body-preview" width="100%">
+
+全体の組立モデルは `hardware/cad/Wheel-Sesame.step` (サーボとねじは省略)。
+
+| 部品 | STL (`hardware/printing/stl/`) | 数 | 種別 | 印刷 |
+|---|---|---|---|---|
+| 上カバー | `wheel-body/Wheel-Top-Cover.stl` | 1 | 標準品を28 mm延長 | 標準品と同じくサポートあり |
+| 電装デッキ | `wheel-body/Wheel-Deck.stl` | 1 | 新規 | 出力時の向き、サポートなし |
+| 底カバー+電池スリーブ | `wheel-body/Wheel-Bottom-Cover.stl` | 1 | 標準品に追加 | 後端を下に立てる、ブリム推奨 |
+| 電池扉 | `wheel-body/Wheel-Battery-Door.stl` | 1 | 新規 | 平置き |
+| 足 / モータのふた | `wheel-foot/Wheel-Foot-x4.stl` / `Wheel-Foot-Cap-x4.stl` | 各4 | 新規 | 上記 |
+| 内部フレーム | `Internal-Frame-v121.stl` | 1 | 標準品 | 標準設定 |
+| 腰関節 | `R1-v117.stl` `R2-v117.stl` `L1-v117.stl` `L2-v117.stl` | 各1 | 標準品 | 標準設定 |
+
+標準の `R3` `R4` `L3` `L4`、`Bottom-Cover`、`Top-Cover` は印刷しない。
+
+### 何をどこに入れるか
+
+| 場所 | 部品 |
+|---|---|
+| 腹下のスリーブ | 2S LiPo。後ろの扉から抜き差しする |
+| 旧電池室 | 5V UBEC、ヒューズの配線 |
+| フレーム上面 | S2 Mini #1 (標準位置)、サーボ用ヘッダ基板。プラグ上端はフレーム上面から20 mm以下 |
+| デッキ下面 | S2 Mini #2。部品面を下、USBを後ろへ |
+| デッキ上面 | 前からDRV8833 x2、IMU、INA226。横にVM用コンデンサ x2 |
+
+モジュールは寸法の個体差が大きいので、デッキの長穴に結束バンドで留める。USB端子は後面に2つ並び、
+下が#1、上が#2。
+
+### 組立順
+
+1. 底カバーを標準のねじ2本でフレームに留める。スリーブ底の穴からドライバーを通すので、
+   **電池を入れる前**に行う。
+2. 部品を載せたデッキを上カバーの下から差し込み、側面からM2x5を4本で留める。
+3. 上カバーを標準どおりフレームの下からねじ4本で留める。
+4. 電池を入れ、扉をM2x5 2本で留める。両方のリード線を扉の切り欠きから出し、XT30を機体の外で
+   つなぐ。充電時は電池を抜く。
+
+### 確認した範囲
+
+`bash hardware/cad/tools/run.sh hardware/cad/tools/wheel_body.py` で再生成と確認ができる。
+
+- 部品どうし、電装品、デッキと電池の抜き差しに干渉はない。腰は前後から真横まで、膝は0-150度で
+  車輪と本体が当たらない (腰の向きによっては180度まで)。
+- 車高: 腹下 (スリーブ底) は床から約20 mm。全高は約130 mm。
+- 電装品は商品ページの寸法に基づく直方体での確認。配線の取り回し、強度、放熱、重心は未確認。
 
 ## 進め方
 
