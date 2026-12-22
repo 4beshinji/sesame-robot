@@ -1,0 +1,11 @@
+# rebuilt by scripts/build.sh and fab.sh
+placed.*
+route.txt
+tracks.txt
+router.log
+drc.json
+erc.json
+sch.net
+fab-work/
+*.kicad_prl
+fp-info-cache

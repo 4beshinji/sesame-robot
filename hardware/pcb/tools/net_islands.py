@@ -65,7 +65,9 @@ def net_groups(board, net, with_geometry=False):
             if pad.GetNetname() != net or not pad.GetNumber():
                 continue
             layers = [l for l in COPPER if pad.IsOnLayer(l)]
-            items.append((f"{fp.GetReference()}.{pad.GetNumber()}", layers, pad))
+            name = f"{fp.GetReference()}.{pad.GetNumber()}"
+            same = sum(k.split("~")[0] == name for k, _, _ in items)  # pads may share a number
+            items.append((f"{name}~{same + 1}" if same else name, layers, pad))
     for t in board.GetTracks():
         if t.GetNetname() != net:
             continue
@@ -121,6 +123,8 @@ def main():
     a = ap.parse_args()
 
     board = pcbnew.LoadBoard(a.board)
+    if board.GetCopperLayerCount() == 4:
+        COPPER.extend([pcbnew.In1_Cu, pcbnew.In2_Cu])
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     bad = False
 

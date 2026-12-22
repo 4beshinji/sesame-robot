@@ -3,7 +3,9 @@
   bash hardware/cad/tools/run.sh hardware/cad/tools/wheel_body.py [--check]
 
 - Wheel-Top-Cover: the stock top cover, stretched by STRETCH mm above the frame screws.
-- Wheel-Deck: electronics deck inside the cover, held by four M2 screws from outside.
+- Wheel-Board-Carrier: holds the wheel board (hardware/pcb/wheel-board) inside the cover, by
+  two M2 screws from the sides and two from the rear.
+- Wheel-Deck: the same place for separate modules instead of the wheel board.
 - Wheel-Bottom-Cover: the stock bottom cover with a sleeve for a 2S LiPo under it.
 - Wheel-Battery-Door: closes the rear end of the sleeve.
 
@@ -41,6 +43,11 @@ TAB_X, TAB_Y = (0.5, 25.5), 43.0
 POST_X, POST_DZ = (-3.4, 55.5), 13.4  # the deck has to pass the cover's corner screw posts
 S2_Z, S2_HOLE_X, S2_HOLE_DZ = 3.0, 33.8, 10.2  # as the stock S2 Mini mount
 S2_STANDOFF = 3.0
+
+# --- wheel board: board X 0 is robot X BX, board Y 15.9 the mid-plane; underside on the deck top
+BX, BW, BD, BT = -10.8, 74.4, 31.8, 1.6
+B_HOLES = ((4.6, 11.2), (69.5, 10.5))  # board X, distance from the mid-plane
+SIDE_X, REAR_DZ = -1.3, 9.0  # carrier screws; the side ones share the cover's front deck hole
 
 # --- battery sleeve; the pocket takes a pack up to 73 x 36 x 18.5 ---
 PACK = (73.0, 18.5, 36.0)
@@ -87,8 +94,14 @@ def build_cover(stock):
     # USB port of the second S2 Mini
     y = DECK_Y - S2_STANDOFF - 1.6
     body -= span(CX1 - REAR - 1, CX1 + 1, y - 4.6, y + 0.8, S2_Z - 5.7, S2_Z + 5.7)
-    for x in TAB_X:
+    for x in (*TAB_X, SIDE_X):
         body -= along_z(CLEAR, CZ0 - 1, CZ1 + 1, x, TAB_Y)
+    body -= span(SIDE_X, TAB_X[0], TAB_Y - CLEAR / 2, TAB_Y + CLEAR / 2, CZ0 - 1, CZ1 + 1)
+    # wheel board: USB-C plug and the carrier's rear screws
+    y = DECK_Y + DECK_T + BT + 1.6
+    body -= span(CX1 - REAR - 1, CX1 + 1, y - 3.7, y + 3.7, MID - 6.4, MID + 6.4)
+    for s in (-1, 1):
+        body -= along_x(CLEAR, CX1 - REAR - 1, CX1 + 1, TAB_Y, MID + s * REAR_DZ)
     for i in range(6):  # vents beside the motor drivers
         x = -3 + 5 * i
         body -= span(x, x + 2, DECK_Y + DECK_T + 1, DECK_Y + DECK_T + 7, CZ0 - 1, CZ1 + 1)
@@ -121,6 +134,29 @@ def build_deck():
         for z in (-10.5, -3.5, 3.5, 10.5):
             deck -= span(x - 0.9, x + 0.9, DECK_Y - 1, 50, MID + z - 2, MID + z + 2)
     return deck
+
+
+def build_carrier():
+    """Front and rear plate with a spine between: the wheel plugs hang down on both sides."""
+    top = DECK_Y + DECK_T
+    dz = POST_DZ - 0.2
+    part = span(DX0, POST_X[0] + 0.2, DECK_Y, top, MID - dz, MID + dz)
+    part += span(POST_X[0] + 0.2, 0.2, DECK_Y, top, DZ0, DZ1)
+    part += span(DX0 + 4, 57, DECK_Y, top, MID - 6, MID + 6)
+    part += span(0, 57, DECK_Y - 3.0, DECK_Y, MID - 1.2, MID + 1.2)
+    part += span(55.6, DX1, DECK_Y, top, MID - dz, MID + dz)
+    for s in (-1, 1):
+        lo_hi = lambda a, b: sorted((MID + s * a, MID + s * b))
+        part += span(POST_X[0] + 0.2, 0.55, DECK_Y - 6, DECK_Y, *lo_hi(10.4, 16.2))
+        part -= along_z(PILOT, *lo_hi(10.0, 16.3), SIDE_X, TAB_Y)
+        part += span(55.6, DX1, DECK_Y - 6, DECK_Y, *lo_hi(5.6, dz))
+        part -= along_x(PILOT, 55, DX1 + 1, TAB_Y, MID + s * REAR_DZ)
+        for i, (x, d) in enumerate(B_HOLES):
+            if i == 0:
+                part += along_y(5.0, DECK_Y - 3, DECK_Y, BX + x, MID + s * d)
+            part -= along_y(PILOT, DECK_Y - 1.8, top + 1, BX + x, MID + s * d)
+    # room for the solder joints of the USB socket
+    return part - span(55.8, DX1 + 1, top - 1.4, top + 1, MID - 6.2, MID + 6.2)
 
 
 def build_bottom(stock):
@@ -178,6 +214,29 @@ def components(stock):
     }
 
 
+def board_components():
+    """Envelopes of the wheel board and its parts, with plugs and wires, in robot axes."""
+    y0 = DECK_Y + DECK_T
+    y1 = y0 + BT
+    at = lambda x0, x1, ya, yb, b0, b1: span(BX + x0, BX + x1, ya, yb, MID - 15.9 + b0, MID - 15.9 + b1)
+    pcb = at(7.4, 66.3, y0, y1, 0, BD) + at(0, BW, y0, y1, 2.5, BD - 2.5)
+    for x, d in B_HOLES:
+        for s in (-1, 1):
+            pcb -= along_y(2.2, y0 - 1, y1 + 1, BX + x, MID + s * d)
+    top = at(0.4, 26.0, y1, y1 + 3.3, 6.9, 24.9)  # module
+    top += at(26.0, 66.0, y1, y1 + 3.2, 0.8, 31.0)
+    top += at(57.9, 64.9, y1, y1 + 7.9, 5.6, 26.2)  # electrolytics
+    top += at(66.5, 74.4, y1, y1 + 3.3, 11.3, 20.5)  # USB-C
+    under = at(68, 73, y0 - 1.2, y0, 10.6, 21.2)  # its solder joints
+    for x in (37.6, 52.7):  # PH headers with plugs and the bend of the wires
+        for b in ((0.2, 5.9), (25.9, 31.6)):
+            under += at(x - 2, x + 12, y0 - 12, y0, *b)
+    under += at(26.5, 34.5, y0 - 12, y0, 26.0, 31.7)
+    for x, b in ((13.3, 2.9), (31.3, 2.9), (17.2, 28.9), (22.9, 28.9)):
+        under += along_y(3.4, y0 - 10, y0, BX + x, MID - 15.9 + b)
+    return {"wheel-pcb": pcb, "wheel-pcb-top": top, "wheel-pcb-under": under}
+
+
 def leg_parts(kids, foot, cap):
     """The four wheel feet with motor and wheel in STAND, in robot axes."""
     c = math.sqrt(0.5)
@@ -194,7 +253,7 @@ def leg_parts(kids, foot, cap):
     return out
 
 
-def check(P, stock, comp, feet):
+def check(P, stock, comp, feet, board):
     ok = True
 
     def report(name, value, good):
@@ -207,7 +266,7 @@ def check(P, stock, comp, feet):
         report(f"{n} valid", f"{p.volume / 1000:.1f} cm3, {solids} solid(s)",
                p.is_valid and solids == 1)
     moved = {k: Pos(0, STRETCH, 0) * stock[k] for k in ("switch", "oled")}
-    cover, deck, bottom, door = P.values()
+    cover, deck, bottom, door, carrier = P.values()
     base = {k: overlap(stock["cover"], stock[k]) for k in ("switch", "oled")}
     for k in moved:  # the stock model has small press-fit overlaps of its own
         v = overlap(cover, moved[k]) - base[k]
@@ -215,7 +274,9 @@ def check(P, stock, comp, feet):
     pairs = [("cover", cover, "frame", stock["frame"]), ("cover", cover, "deck", deck),
              ("cover", cover, "s2-mini-1", stock["s2"]), ("deck", deck, "s2-mini-1", stock["s2"]),
              ("deck", deck, "switch", moved["switch"]), ("deck", deck, "oled", moved["oled"]),
-             ("bottom", bottom, "door", door)]
+             ("bottom", bottom, "door", door), ("cover", cover, "carrier", carrier),
+             ("carrier", carrier, "s2-mini-1", stock["s2"]),
+             ("carrier", carrier, "switch", moved["switch"]), ("carrier", carrier, "oled", moved["oled"])]
     for an, a, bn, b in pairs:
         v = overlap(a, b)
         report(f"{an}/{bn} overlap", f"{v:.2f} mm3", v < 0.5)
@@ -228,6 +289,17 @@ def check(P, stock, comp, feet):
         hits.update({m: round(overlap(c, d), 1) for m, d in comp.items() if m != n})
         hits = {k: v for k, v in hits.items() if v > 0.5}
         report(f"{n} fits", hits or "clear", not hits)
+    hard2 = {**hard, "carrier": carrier, "servo-plugs": comp["servo-plugs"], "ubec-5V": comp["ubec-5V"]}
+    del hard2["deck"]
+    for n, c in board.items():
+        hits = {k: round(overlap(c, h), 1) for k, h in hard2.items()}
+        hits = {k: v for k, v in hits.items() if v > 0.5}
+        report(f"{n} fits", hits or "clear", not hits)
+    v = overlap(carrier, comp["servo-plugs"])
+    report("carrier/servo-plugs overlap", f"{v:.2f} mm3", v < 0.5)
+    v = max(overlap(Pos(0, -d, 0) * p, cover) for p in (carrier, *board.values())
+            for d in (3, 8, 14, 19, 22, 25))
+    report("loaded carrier goes in from below, overlap", f"{v:.2f} mm3", v < 0.5)
     loaded = [deck] + [comp[k] for k in ("s2-mini-2", "drv8833-1", "drv8833-2", "cap-1", "cap-2",
                                          "icm42688", "ina226")]
     v = max(overlap(Pos(0, -d, 0) * p, cover) for p in loaded for d in (3, 8, 14, 19, 22, 25))
@@ -282,7 +354,8 @@ def write_stl(shape, name):
 def build():
     kids, stock = stock_body()
     P = {"Wheel-Top-Cover": build_cover(stock["cover"]), "Wheel-Deck": build_deck(),
-         "Wheel-Bottom-Cover": build_bottom(stock["bottom"]), "Wheel-Battery-Door": build_door()}
+         "Wheel-Bottom-Cover": build_bottom(stock["bottom"]), "Wheel-Battery-Door": build_door(),
+         "Wheel-Board-Carrier": build_carrier()}
     return kids, stock, P, components(stock)
 
 
@@ -291,7 +364,8 @@ def main():
     foot, cap = wf.build_foot(wf.stock()[0]), wf.build_cap()
     motor, wheel = wf.envelopes()
     low = foot & span(-30, 60, -80, wf.SPLIT, -30, 30)
-    ok = check(P, stock, comp, [low, cap, motor, wheel])
+    board = board_components()
+    ok = check(P, stock, comp, [low, cap, motor, wheel], board)
     if "--check" not in sys.argv:
         OUT.mkdir(parents=True, exist_ok=True)
         # print orientation: cover upright, deck top face down, sleeve standing on its rear end
@@ -299,6 +373,10 @@ def main():
         ok &= write_stl(Rot(-90, 0, 0) * P["Wheel-Deck"], "Wheel-Deck")
         ok &= write_stl(Rot(0, 90, 0) * P["Wheel-Bottom-Cover"], "Wheel-Bottom-Cover")
         ok &= write_stl(Rot(0, 90, 0) * P["Wheel-Battery-Door"], "Wheel-Battery-Door")
+        ok &= write_stl(Rot(-90, 0, 0) * P["Wheel-Board-Carrier"], "Wheel-Board-Carrier")
+        # the assembly shows the wheel board, not the deck with modules
+        del P["Wheel-Deck"]
+        comp = {**{k: comp[k] for k in ("lipo-2S", "ubec-5V", "servo-plugs")}, **board}
         parts = []
         for shape, label in [*((p, n) for n, p in P.items()), (stock["frame"], "Internal-Frame"),
                              *((c, n) for n, c in comp.items())]:
