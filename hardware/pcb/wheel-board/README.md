@@ -41,6 +41,10 @@ INA226の校正はシャント5 mΩで行う (測定範囲は約±16 A)。過電
 - HOST: JST PH 3ピン。1 GND、2 RX (相手のRXへ)、3 TX (相手のTXへ)。
 - `BAT+/-`、`UBEC+/-`: 線を直接はんだ付け。
 
+## ファームウェア
+
+[`firmware/wheel-board-firmware/`](../../../firmware/wheel-board-firmware/README.md)。書き込み、車輪の試験、命令はそちらを見る。
+
 ## 発注 (JLCPCB)
 
 `fab/` の3ファイルを使う。4層、1.6 mm、1 oz、組立は表面 (Top) のみ。最小の配線幅0.15 mm、

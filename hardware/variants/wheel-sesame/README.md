@@ -16,6 +16,7 @@
 | 台座 | `Wheel-Deck` の代わりに `Wheel-Board-Carrier` |
 | 電源の順 | 電池、ヒューズ、SW、基板のBAT、基板のUBEC出力、UBEC |
 | GPIOとピン順 | 基板のREADMEに従う (下の「配線」の表は使わない) |
+| ファームウェア | [`firmware/wheel-board-firmware/`](../../../firmware/wheel-board-firmware/README.md) |
 
 ```
 2S LiPo ─ ヒューズ ─ SW ─ INA226 ─┬─ 5V 6A buck ─ MG90S x8、S2 Mini x2 (5V)
