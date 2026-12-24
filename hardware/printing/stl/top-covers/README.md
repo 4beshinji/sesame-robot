@@ -24,4 +24,4 @@ Cat-eared ball with a round 1.28" GC9A01 (240x240, SPI) display instead of the O
 
 Extra screws: 8 of M2 x 5 mm self-threading (4 for the retainer, 4 from below into the ball). Join the ball to the base before the cover goes on the frame.
 
-The display seat takes a module board up to 38.5 mm in diameter, with a header tab up to 23 mm wide that ends at most 27 mm from the screen centre. Measure your module first; the sizes are constants at the top of [orb_cover.py](../../../cad/tools/orb_cover.py). The firmware does not support the GC9A01 yet.
+The display seat takes a module board up to 38.5 mm in diameter, with a header tab up to 23 mm wide that ends at most 27 mm from the screen centre. Measure your module first; the sizes are constants at the top of [orb_cover.py](../../../cad/tools/orb_cover.py). In the firmware set `ROUND_DISPLAY` to `true`; see its [README](../../../../firmware/README.md#round-display-orb-top-cover) for the wiring.

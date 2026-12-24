@@ -13,6 +13,7 @@ This document provides technical information on the firmware architecture, contr
 - [Network Configuration](#network-configuration--connectivity)
 - [Battery Monitor (KiCad Fork V3.2 Board)](#battery-monitor-kicad-fork-v32-board)
 - [Wheels (Wheel-Sesame)](#wheels-wheel-sesame)
+- [Round Display (Orb Top Cover)](#round-display-orb-top-cover)
 - [API Reference](#api-reference)
   - [Legacy Web Endpoints](#legacy-web-endpoints)
   - [JSON API](#json-api-recommended-for-network-clients)
@@ -46,6 +47,7 @@ This document provides technical information on the firmware architecture, contr
 - `ESP32Servo` **v3.0.9** (recommended)
 - `Adafruit SSD1306`
 - `Adafruit GFX Library`
+- `Adafruit GC9A01A` (only for the [round display](#round-display-orb-top-cover))
 
 > [!IMPORTANT]
 > Use **ESP32Servo v3.0.9** for this project. Newer releases currently have a known issue where writing to one servo can affect multiple channels ([madhephaestus/ESP32Servo#103](https://github.com/madhephaestus/ESP32Servo/issues/103)).
@@ -80,14 +82,14 @@ This document provides technical information on the firmware architecture, contr
 6. **Choose your board configuration** in the code:
 
    - Open [sesame-firmware-main.ino](sesame-firmware-main.ino)
-   - Find the I2C and servo pin configuration sections (around lines 30–41 and 94–110)
+   - Find the I2C and servo pin configuration sections (around lines 41–52 and 125–142)
    - **If you built with the Lolin S2 Mini:** Uncomment the S2 Mini `servoPins` array and `I2C_SDA`/`I2C_SCL` defines. Comment out the Distro Board sections.
    - **If you built with the Distro Board V3.2 (Current):** Uncomment the V3.2 `servoPins` array and `I2C_SDA`/`I2C_SCL` defines. Comment out others. *(This same pinout also applies if you already own an old non-functional/experimental V3.1 or V3.0 board and are trying to make it work.)*
    - **If you already own an old Distro Board V2 (Deprecated):** Uncomment the V2 `servoPins` array and `I2C_SDA`/`I2C_SCL` defines. Comment out others.
    - **If you already own an old Distro Board V1 (Deprecated):** Uncomment the V1 `servoPins` array and `I2C_SDA`/`I2C_SCL` defines. Comment out others.
 7. **(Optional) Configure network mode**:
 
-   - If you want the robot to connect to your WiFi network (for API access and remote control), edit the network configuration section (around line 17-22):
+   - If you want the robot to connect to your WiFi network (for API access and remote control), edit the network configuration section (around lines 30-34):
 
    ```cpp
    #define NETWORK_SSID "YourNetworkName"  // Your WiFi network name
@@ -139,6 +141,7 @@ The firmware is split into several key files to keep the logic organized and ass
 - **[movement-sequences.h](movement-sequences.h)**: Definitions for all procedural movement and pose animations.
 - **[captive-portal.h](captive-portal.h)**: Contains the HTML, CSS, and JS for the web-based remote control interface.
 - **[wheel-link.h](wheel-link.h)**: Commands for the optional wheel board (see [Wheels](#wheels-wheel-sesame)).
+- **[round-display.h](round-display.h)**: The optional round display (see [Round Display](#round-display-orb-top-cover)).
 
 ## Technical Implementation Overview
 
@@ -329,6 +332,31 @@ header `U6`. This has been tested on a PC against the wheel board's control code
   `wh c` before changing a setting.
 
 The code is in [wheel-link.h](wheel-link.h).
+
+## Round Display (Orb Top Cover)
+
+The [Orb top cover](../hardware/printing/stl/top-covers/README.md) has a round 1.28" GC9A01 display
+(240x240, SPI) instead of the OLED. Install the library `Adafruit GC9A01A` and set, at the top of the sketch:
+
+```cpp
+#define ROUND_DISPLAY true
+#define ROUND_DISPLAY_COLOR 0xFFFF  // colour of the face, RGB565
+```
+
+| Module pin | S2 Mini | Distro Board V3.2 |
+| --- | --- | --- |
+| SCL (SCK) | 36 | 9 (`JST1`) |
+| SDA (MOSI) | 35 | 8 (`JST1`) |
+| CS | 34 | 14 (`U6`) |
+| DC | 33 | 1 (`U6`) |
+| RST | 37 | 2 (`U6`) |
+| VCC, BL (if there is one) | 3V3 | 3V3 |
+| GND | GND | GND |
+
+The S2 Mini pins are selected; for the Distro Board V3.2 swap the commented `TFT_` lines, as with
+the I2C and servo pins. The faces are the same 128x64 bitmaps, drawn 1.75 times larger so that all
+of them fit in the circle. The code compiles for both boards, but has not been tried on a real display yet.
+The code is in [round-display.h](round-display.h).
 
 ## API Reference
 

@@ -1,3 +1,9 @@
+// --- Display ---
+// false: 0.96" SSD1306 OLED (I2C). true: round 1.28" GC9A01 (SPI) of the Orb top cover, which
+// needs the library "Adafruit GC9A01A" and the TFT_ pins below.
+#define ROUND_DISPLAY false
+#define ROUND_DISPLAY_COLOR 0xFFFF  // colour of the face, RGB565
+
 #include <WiFi.h>
 #include <WebServer.h>
 #include <DNSServer.h>
@@ -5,7 +11,11 @@
 #include <Wire.h>
 #include <ESP32Servo.h>
 #include <Adafruit_GFX.h>
+#if ROUND_DISPLAY
+#include "round-display.h"
+#else
 #include <Adafruit_SSD1306.h>
+#endif
 #include "face-bitmaps.h"
 #include "movement-sequences.h"
 #include "captive-portal.h"
@@ -41,12 +51,31 @@
 #define I2C_SDA 33
 #define I2C_SCL 35
 
+// SPI pins of the round display (used only with ROUND_DISPLAY true). Its SCL is SCK and its
+// SDA is MOSI; a BL pin goes to 3V3.
+// Distro Board V3.2: SCK and MOSI on JST1, the others on the expansion header U6
+//#define TFT_SCK 9
+//#define TFT_MOSI 8
+//#define TFT_CS 14
+//#define TFT_DC 1
+//#define TFT_RST 2
+
+// S2 Mini Board
+#define TFT_SCK 36
+#define TFT_MOSI 35
+#define TFT_CS 34
+#define TFT_DC 33
+#define TFT_RST 37
 
 // DNS Server for Captive Portal
 DNSServer dnsServer;
 const byte DNS_PORT = 53;
 
+#if ROUND_DISPLAY
+RoundDisplay display(TFT_CS, TFT_DC, TFT_RST, ROUND_DISPLAY_COLOR);
+#else
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+#endif
 WebServer server(80);
 
 // Global state for animations
@@ -704,12 +733,17 @@ void setup() {
   Serial.begin(115200);
   randomSeed(micros());
   
+#if ROUND_DISPLAY
+  bool displayOk = display.begin(TFT_SCK, TFT_MOSI);
+#else
   // I2C Init for ESP32
   Wire.begin(I2C_SDA, I2C_SCL);
 
   // OLED Init
-  if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_I2C_ADDR)) {
-    Serial.println(F("SSD1306 allocation failed."));
+  bool displayOk = display.begin(SSD1306_SWITCHCAPVCC, OLED_I2C_ADDR);
+#endif
+  if (!displayOk) {
+    Serial.println(F("Display allocation failed."));
     while (1);
   }
   
@@ -1190,7 +1224,11 @@ void updateBattery() {
   for (int i = 0; i < 8; i++) servos[i].detach();
   setFace("sleepy");
   delay(2000);  // last thing it does: nothing to service any more
+#if ROUND_DISPLAY
+  display.sleep();
+#else
   display.ssd1306_command(SSD1306_DISPLAYOFF);
+#endif
   WiFi.mode(WIFI_OFF);
   esp_deep_sleep_start();  // no wake-up source: only reset or power wakes it
 #endif
