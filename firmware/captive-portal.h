@@ -382,6 +382,11 @@ const char index_html[] PROGMEM = R"rawliteral(
       </div>
       <button class="btn-stop-all" onclick="stop()">STOP ALL</button>
     </div>
+    <div id="wheelControls" style="display:none; margin-top:15px; text-align:center;">
+      <label><input type="checkbox" id="wheelMode" style="width:auto; margin-right:8px;">Roll on wheels</label>
+      <div id="wheelStatus" style="font-size:13px; color:#ccc; margin:10px 0;"></div>
+      <button class="btn-settings" id="wheelReset" style="display:none;" onclick="pose('wheels_reset')">Clear Wheel Error</button>
+    </div>
   </div>
 
       <!-- Poses & Animations Section -->
@@ -441,6 +446,10 @@ const char index_html[] PROGMEM = R"rawliteral(
           <option value="medium" selected>Medium</option>
           <option value="fast">Fast</option>
         </select>
+        <div id="wheelSettings" style="display:none;">
+          <label>Wheel Speed (mm/s):</label>
+          <input type="number" id="wheelSpeed" min="20" max="200" step="10">
+        </div>
       </div>
 
       <div class="settings-section">
@@ -618,19 +627,75 @@ function lockMotors(duration = 3000) {
   }, duration);
 }
 
+// --- Wheels (Wheel-Sesame only) ---
+let wheelsPresent = false;
+let rolling = false;
+let rollId = 0;
+let lastTouchMs = 0;
+
+// The robot stops rolling 1 s after the last command, so repeat it while the button is held.
+async function roll(dir) {
+  // browsers repeat a tap as a mouse click
+  if (window.event && window.event.type === 'mousedown' && Date.now() - lastTouchMs < 700) return;
+  const id = ++rollId;
+  rolling = true;
+  while (id === rollId) {
+    await fetch('/cmd?go=roll_' + dir).catch(console.log);
+    if (!rolling) fetch('/cmd?stop=1').catch(console.log); // released while the request was under way
+    await new Promise(r => setTimeout(r, 300));
+  }
+}
+
+function endRoll() {
+  rolling = false;
+  rollId++;
+}
+
+function pollWheels() {
+  if (document.hidden) return;
+  fetch('/api/status').then(r => r.json()).then(d => {
+    const w = d.wheels || {};
+    const text = !w.online ? 'Wheel board not connected' : w.error ? 'Wheels off: ' + w.error : 'Wheels ready';
+    document.getElementById('wheelStatus').textContent = text + (w.volts > 0 ? ' (' + w.volts.toFixed(1) + ' V)' : '');
+    document.getElementById('wheelReset').style.display = w.online && w.error ? '' : 'none';
+  }).catch(console.log);
+}
+
+window.addEventListener('load', () => {
+  fetch('/getSettings').then(r => r.json()).then(d => {
+    if (!d.wheelSpeed) return;
+    wheelsPresent = true;
+    document.getElementById('wheelControls').style.display = 'block';
+    document.getElementById('wheelSettings').style.display = 'block';
+    pollWheels();
+    setInterval(pollWheels, 2000);
+  }).catch(console.log);
+});
+
+// Released anywhere, not only on the button
+for (const type of ['mouseup', 'touchend', 'touchcancel', 'blur']) {
+  window.addEventListener(type, () => {
+    if (type.startsWith('touch')) lastTouchMs = Date.now();
+    if (rolling) stop();
+  });
+}
+
 function move(dir) { 
+  if (document.getElementById('wheelMode').checked) { roll(dir); return; }
   if (!canSendCommand()) return;
   incrementQueue();
   fetch('/cmd?go=' + dir).catch(console.log); 
 }
 
 function stop() { 
+  endRoll();
   commandQueue = 0;
   updateQueueStatus();
   fetch('/cmd?stop=1').catch(console.log); 
 }
 
 function pose(name) { 
+  endRoll();
   if (!canSendCommand()) return;
   incrementQueue();
   lockMotors(3000);
@@ -652,6 +717,7 @@ function openSettings() {
     document.getElementById('walkCycles').value = data.walkCycles || 10;
     document.getElementById('motorCurrentDelay').value = data.motorCurrentDelay || 20;
     document.getElementById('motorSpeed').value = data.motorSpeed || 'medium';
+    document.getElementById('wheelSpeed').value = data.wheelSpeed || 100;
     
     // Load theme settings
     const savedColor = localStorage.getItem('themeColor') || '#ff8c42';
@@ -728,7 +794,8 @@ function saveSettings() {
   localStorage.setItem('themeColor', themeColor);
   applyTheme(themeColor);
   
-  fetch(`/setSettings?frameDelay=${fd}&walkCycles=${wc}&motorCurrentDelay=${mcd}&motorSpeed=${ms}`)
+  const wheel = wheelsPresent ? '&wheelSpeed=' + document.getElementById('wheelSpeed').value : '';
+  fetch(`/setSettings?frameDelay=${fd}&walkCycles=${wc}&motorCurrentDelay=${mcd}&motorSpeed=${ms}${wheel}`)
     .then(() => closeSettings())
     .catch(() => closeSettings());
 }

@@ -12,6 +12,7 @@ This document provides technical information on the firmware architecture, contr
 - [How to Flash the Firmware](#how-to-flash-the-firmware)
 - [Network Configuration](#network-configuration--connectivity)
 - [Battery Monitor (KiCad Fork V3.2 Board)](#battery-monitor-kicad-fork-v32-board)
+- [Wheels (Wheel-Sesame)](#wheels-wheel-sesame)
 - [API Reference](#api-reference)
   - [Legacy Web Endpoints](#legacy-web-endpoints)
   - [JSON API](#json-api-recommended-for-network-clients)
@@ -137,6 +138,7 @@ The firmware is split into several key files to keep the logic organized and ass
 - **[face-bitmaps.h](face-bitmaps.h)**: A dedicated header for OLED face macros and raw bitmap data. Now includes extensive conversational faces for voice assistant integration.
 - **[movement-sequences.h](movement-sequences.h)**: Definitions for all procedural movement and pose animations.
 - **[captive-portal.h](captive-portal.h)**: Contains the HTML, CSS, and JS for the web-based remote control interface.
+- **[wheel-link.h](wheel-link.h)**: Commands for the optional wheel board (see [Wheels](#wheels-wheel-sesame)).
 
 ## Technical Implementation Overview
 
@@ -294,6 +296,40 @@ power, power switch off) and does nothing.
 The voltage is in `/api/status` as `batteryVolts`, and the Serial command `bat` prints it.
 Leave `BATTERY_SENSE_PIN` at `-1` on every other board: they have no battery sense.
 
+## Wheels (Wheel-Sesame)
+
+[Wheel-Sesame](../hardware/variants/wheel-sesame/README.md) has a driven wheel on every foot. The
+[Sesame Wheel Board](../hardware/pcb/wheel-board/README.md) runs the wheels with its
+[own firmware](wheel-board-firmware/README.md); this firmware commands it over a UART. To turn
+that on, connect the board's `HOST` connector and set:
+
+```cpp
+#define WHEEL_BOARD true
+#define WHEEL_TX_PIN 17   // to HOST pin 3
+#define WHEEL_RX_PIN 18   // to HOST pin 2, and GND to pin 1
+```
+
+17 and 18 are free on the S2 Mini. On the fork's KiCad V3.2 board use 47 and 48 on the expansion
+header `U6`. This has been tested on a PC against the wheel board's control code, but not on a robot.
+
+- **Rolling**: the commands `roll_forward`, `roll_backward`, `roll_left` and `roll_right` put the
+  legs in the rolling pose, then drive. **Rolling ends 1 s after the last command**, so repeat the
+  command every 0.3 s or so to keep going; `stop` ends it at once. The walking commands stay as they are.
+- **Web UI**: tick *Roll on wheels* and the D-pad and gamepad roll instead of walking. The speed
+  (20-200 mm/s) is in the Settings panel.
+- **Wheel brake**: the wheels brake while the legs move and hold their position while walking.
+  They turn freely until the legs first move after power-up.
+- **Knee limit**: the knees stop at 150 degrees up from the stand pose, because the wheel motors
+  can hit the top cover beyond that. Poses such as `wave` raise the legs less than on the stock robot.
+- **Errors**: when the wheel board reports a problem (`novm`, `lowbat`, `driver`, `stall`, `tilt`,
+  see its README), rolling ends and stays off until the command `wheels_reset` or the button
+  *Clear Wheel Error*. `novm` clears by itself when the battery is on.
+- **Serial**: `rn rf`, `rn rb`, `rn rl` and `rn rr` roll for a second. `wh <command>` sends a line to
+  the wheel board and shows the answers, for example `wh test`, `wh cfg dia 31.5` or `wh s`. Send
+  `wh c` before changing a setting.
+
+The code is in [wheel-link.h](wheel-link.h).
+
 ## API Reference
 
 The firmware exposes both legacy web endpoints and a modern JSON-based API for programmatic control.
@@ -339,6 +375,8 @@ GET /getSettings
 GET /setSettings?frameDelay=120&walkCycles=15&motorCurrentDelay=25&faceFps=10
 ```
 
+With `WHEEL_BOARD true` there is also `wheelSpeed` (mm/s, 20-200).
+
 ### JSON API (Recommended for Network Clients)
 
 The JSON API is designed for programmatic control from external devices, Python scripts, and IoT integrations.
@@ -364,6 +402,9 @@ GET /api/status
 
 `networkIP` is present only when connected to a network, `batteryVolts` only when the
 battery monitor is on (see [Battery Monitor](#battery-monitor-kicad-fork-v32-board)).
+With `WHEEL_BOARD true` there is also
+`"wheels": {"online": true, "mode": "drive", "error": "", "volts": 7.41, "amps": 0.83}`,
+where the current is that of the whole robot. Only `online` is there while the board does not answer.
 
 #### Send Commands
 
@@ -424,6 +465,8 @@ Content-Type: application/json
 **Movement Commands:**
 
 - `forward`, `backward`, `left`, `right` - Continuous movement (loops until stopped)
+- `roll_forward`, `roll_backward`, `roll_left`, `roll_right` - Only with [wheels](#wheels-wheel-sesame); end 1 s after the last repeat
+- `wheels_reset` - Clear a wheel error
 - `stop` - Immediately stop current movement
 
 **Pose Commands (one-shot animations):**

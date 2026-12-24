@@ -9,6 +9,7 @@
 #include "face-bitmaps.h"
 #include "movement-sequences.h"
 #include "captive-portal.h"
+#include "wheel-link.h"
 
 // --- Access Point Configuration ---
 // This is the network the Robot will create
@@ -125,8 +126,24 @@ const int servoPins[8] = {1, 2, 4, 6, 8, 10, 13, 14};
 #define BATTERY_LOW_MS 10000        // servo current sags the pack: must stay low this long
 float batteryVolts = -1.0f;         // filtered; -1 = not measured
 
+// Wheel-Sesame (hardware/variants/wheel-sesame): set WHEEL_BOARD to true when the feet have
+// wheels and the Sesame Wheel Board (hardware/pcb/wheel-board) is on this UART. It adds the
+// roll_* commands, brakes the wheels while the legs move, and keeps the knees out of the
+// range in which the motors can hit the top cover.
+// TX goes to pin 3 of the board's HOST connector, RX to pin 2. On the fork's KiCad V3.2
+// board use the expansion header U6: 47 and 48. The V1 and V2 boards have servos on 17/18.
+#define WHEEL_BOARD false
+#define WHEEL_TX_PIN 17
+#define WHEEL_RX_PIN 18
+#define WHEEL_KNEE_MAX 150          // degrees up from the STAND pose
+#define WHEEL_LEVER_MM 66           // robot centre to wheel in the STAND pose
+#define ROLL_TIMEOUT_MS 1000        // rolling ends this long after the last command
+WheelLink wheels;
+int wheelSpeed = 100;               // mm/s at the wheel, straight and turning
+
 // Subtrim values for each servo (offset in degrees)
 int8_t servoSubtrim[8] = {0, 0, 0, 0, 0, 0, 0, 0};
+int servoAngle[8] = {-1, -1, -1, -1, -1, -1, -1, -1}; // last angle asked for, -1 = none yet
 
 
 // Animation constants
@@ -210,6 +227,7 @@ const FaceFpsEntry faceFpsEntries[] = {
 // Prototypes
 void setServoAngle(uint8_t channel, int angle);
 void updateBattery();
+void updateWheels();
 void updateFaceBitmap(const unsigned char* bitmap);
 void setFace(const String& faceName);
 void setFaceMode(FaceAnimMode mode);
@@ -290,6 +308,7 @@ void handleGetSettings() {
   json += "\"walkCycles\":" + String(walkCycles) + ",";
   json += "\"motorCurrentDelay\":" + String(motorCurrentDelay) + ",";
   json += "\"faceFps\":" + String(faceFps);
+  if (WHEEL_BOARD) json += ",\"wheelSpeed\":" + String(wheelSpeed);
   json += "}";
   server.send(200, "application/json", json);
 }
@@ -299,6 +318,7 @@ void handleSetSettings() {
   if (server.hasArg("walkCycles")) walkCycles = server.arg("walkCycles").toInt();
   if (server.hasArg("motorCurrentDelay")) motorCurrentDelay = server.arg("motorCurrentDelay").toInt();
   if (server.hasArg("faceFps")) faceFps = (int)max(1L, server.arg("faceFps").toInt());
+  if (server.hasArg("wheelSpeed")) wheelSpeed = constrain((int)server.arg("wheelSpeed").toInt(), 20, 200);
   server.send(200, "text/plain", "OK");
 }
 
@@ -311,6 +331,18 @@ void handleGetStatus() {
   json += "\"apIP\":\"" + WiFi.softAPIP().toString() + "\"";
   if (batteryVolts >= 0) {
     json += ",\"batteryVolts\":" + String(batteryVolts, 2);
+  }
+  if (WHEEL_BOARD) {
+    bool online = wheels.online(millis());
+    json += ",\"wheels\":{\"online\":" + String(online ? "true" : "false");
+    if (online) {
+      json += ",\"mode\":\"" + String(wheels.mode()) + "\",\"error\":\"" + String(wheels.problem()) + "\"";
+      if (wheels.millivolts() >= 0) {
+        json += ",\"volts\":" + String(wheels.millivolts() / 1000.0f, 2);
+        json += ",\"amps\":" + String(wheels.milliamps() / 1000.0f, 2);
+      }
+    }
+    json += "}";
   }
   if (networkConnected) {
     json += ",\"networkIP\":\"" + networkIP.toString() + "\"";
@@ -762,6 +794,12 @@ void setup() {
     servos[i].attach(servoPins[i], 732, 2929);
   }
   delay(10);
+
+  if (WHEEL_BOARD) {
+    Serial1.begin(115200, SERIAL_8N1, WHEEL_RX_PIN, WHEEL_TX_PIN);
+    wheels.send = [](const char* line) { Serial1.print(line); Serial1.print('\n'); };
+    wheels.log = [](const char* line) { Serial.print("[wheels] "); Serial.println(line); };
+  }
   
   // Show rest face on startup without moving motors
   setFace("rest");
@@ -779,6 +817,7 @@ void loop() {
   updateIdleBlink();
   updateWifiInfoScroll();
   updateBattery();
+  updateWheels();
 
   if (currentCommand != "") {
     String cmd = currentCommand;
@@ -801,6 +840,8 @@ void loop() {
     else if (cmd == "shrug") runShrugPose();
     else if (cmd == "dead") runDeadPose();
     else if (cmd == "crab") runCrabPose();
+    else if (WHEEL_BOARD && cmd.startsWith("roll_")) runRollPose(cmd);
+    else if (WHEEL_BOARD && cmd == "wheels_reset") { wheels.reset(); currentCommand = ""; }
   }
   
   // Serial CLI for debugging (can be used to diagnose servo position issues and wiring)
@@ -832,6 +873,11 @@ void loop() {
         else if(strcmp(command_buffer, "rn sg") == 0) { currentCommand = "shrug"; runShrugPose(); }
         else if(strcmp(command_buffer, "rn dd") == 0) { currentCommand = "dead"; runDeadPose(); }
         else if(strcmp(command_buffer, "rn cb") == 0) { currentCommand = "crab"; runCrabPose(); }
+        else if(WHEEL_BOARD && strcmp(command_buffer, "rn rf") == 0) currentCommand = "roll_forward";
+        else if(WHEEL_BOARD && strcmp(command_buffer, "rn rb") == 0) currentCommand = "roll_backward";
+        else if(WHEEL_BOARD && strcmp(command_buffer, "rn rl") == 0) currentCommand = "roll_left";
+        else if(WHEEL_BOARD && strcmp(command_buffer, "rn rr") == 0) currentCommand = "roll_right";
+        else if(WHEEL_BOARD && strncmp(command_buffer, "wh ", 3) == 0) wheels.manual(command_buffer + 3, millis());
         else if (strncmp(command_buffer, "face ", 5) == 0 || strncmp(command_buffer, "fc ", 3) == 0) {
           const char* faceName = (command_buffer[1] == 'c') ? command_buffer + 3 : command_buffer + 5;
           if (strlen(faceName) > 0) {
@@ -1024,6 +1070,7 @@ void delayWithFace(unsigned long ms) {
     server.handleClient();
     dnsServer.processNextRequest();
     updateBattery();
+    updateWheels();
     delay(5);
   }
 }
@@ -1076,11 +1123,44 @@ void updateIdleBlink() {
 // ====== HELPERS ======
 void setServoAngle(uint8_t channel, int angle) { 
   if (channel < 8) {
+    if (WHEEL_BOARD) {
+      if (channel == L3 || channel == R4) angle = min(angle, WHEEL_KNEE_MAX);
+      if (channel == R3 || channel == L4) angle = max(angle, 180 - WHEEL_KNEE_MAX);
+      bool walking = currentCommand == "forward" || currentCommand == "backward" ||
+                     currentCommand == "left" || currentCommand == "right";
+      if (!wheels.rolling()) wheels.still(walking);
+    }
+    servoAngle[channel] = angle;
     int adjustedAngle = constrain(angle + servoSubtrim[channel], 0, 180);
     servos[channel].write(adjustedAngle);
     delayWithFace(motorCurrentDelay);
   }
 }
+
+// Talk to the wheel board. Called wherever the robot waits, because the board stops the
+// wheels when the motion command is not repeated within 300 ms.
+void updateWheels() {
+  if (!WHEEL_BOARD) return;
+  while (Serial1.available()) wheels.receive(Serial1.read(), millis());
+  wheels.poll(millis());
+}
+
+bool wheelsReady() {
+  if (wheels.ready(millis())) return true;
+  Serial.print(F("Wheels not ready: "));
+  Serial.println(wheels.online(millis()) ? wheels.problem() : "no answer from the wheel board");
+  return false;
+}
+
+bool wheelsRoll(int direction, bool turn, unsigned long startMs) {
+  unsigned long now = millis();
+  // the sender has to repeat the command, so a lost phone does not leave the robot rolling
+  if (now - lastInputTime >= ROLL_TIMEOUT_MS && now - startMs >= ROLL_TIMEOUT_MS) return false;
+  if (turn) return wheels.roll(0, direction * wheelSpeed * 1000 / WHEEL_LEVER_MM, true, now);
+  return wheels.roll(direction * wheelSpeed, 0, false, now);
+}
+
+void wheelsStop() { wheels.stop(millis()); }
 
 // Battery voltage every 200 ms, filtered; deep sleep after BATTERY_LOW_MS under the limit.
 void updateBattery() {
@@ -1123,6 +1203,7 @@ bool pressingCheck(String cmd, int ms) {
     dnsServer.processNextRequest();
     updateAnimatedFace();
     updateBattery();
+    updateWheels();
     if (currentCommand != cmd) {
       runStandPose(1);
       return false;

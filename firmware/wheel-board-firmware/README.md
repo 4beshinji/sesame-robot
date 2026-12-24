@@ -8,6 +8,7 @@
 | `wheel-board-firmware.ino` | ピン、PWM、エンコーダ、IMU、INA226、通信 |
 | `wheel-control.h` | 命令、速度制御、オドメトリ、保護 (Arduinoに依存しない) |
 | `test/test_control.cpp` | `wheel-control.h` のPC上の試験 (モータ模型) |
+| `test/test_link.cpp` | 本体側の `../wheel-link.h` と `wheel-control.h` をつないだ試験 |
 
 ## 書き込み
 
@@ -83,18 +84,17 @@ LED: 点灯は通電中、2秒ごとの短い点滅は待機、速い点滅は�
 
 ## サーボ側からの使い方
 
-`sesame-firmware-main.ino` には**まだ組み込んでいない**。S2 Mini #1では次のように送る。
+`sesame-firmware-main.ino` で `WHEEL_BOARD` を `true` にする。配線、命令、画面の操作は
+[本体ファームウェアのREADME](../README.md#wheels-wheel-sesame) を見る。通信は `../wheel-link.h` にある。
 
-```cpp
-Serial1.begin(115200, SERIAL_8N1, 18, 17);  // RX 18 = 基板のHOST 2番、TX 17 = HOST 3番
-Serial1.println("v 100 0");                 // 走る間は100 msごと
-```
+本体のシリアルモニタからは `wh 命令` でこの基板に直接送れる (例: `wh test`、`wh cfg dia 31.5`)。
 
 ## PC上の試験
 
 ```sh
 cd firmware/wheel-board-firmware
 g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined -o /tmp/t test/test_control.cpp && /tmp/t
+g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined -o /tmp/t test/test_link.cpp && /tmp/t
 ```
 
 速度制御の係数 (`kff` `kp` `ki` `kw` `khold`) はモータ模型で決めた初期値で、実機での調整が要る。

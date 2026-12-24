@@ -46,6 +46,12 @@ extern void delayWithFace(unsigned long ms);
 extern void enterIdle();
 extern bool pressingCheck(String cmd, int ms);
 
+// Wheel-Sesame only (WHEEL_BOARD in the sketch)
+extern int servoAngle[8];
+extern bool wheelsReady();
+extern bool wheelsRoll(int direction, bool turn, unsigned long startMs);
+extern void wheelsStop();
+
 // Pose/animation prototypes
 void runRestPose();
 void runStandPose(int face = 1);
@@ -66,6 +72,7 @@ void runWalkPose();
 void runWalkBackward();
 void runTurnLeft();
 void runTurnRight();
+void runRollPose(const String& cmd);
 
 // ====== POSES ======
 inline void runRestPose() { 
@@ -494,4 +501,35 @@ inline void runTurnRight() {
   }
 
   runStandPose(1);
+}
+
+// --- WHEELS (Wheel-Sesame) ---
+// cmd is roll_forward, roll_backward, roll_left or roll_right. The legs stay in the rolling
+// pose afterwards, so the next roll starts at once.
+inline void runRollPose(const String& cmd) {
+  bool turn = cmd == "roll_left" || cmd == "roll_right";
+  int direction = (cmd == "roll_forward" || cmd == "roll_left") ? 1 : -1;
+  bool known = turn || cmd == "roll_forward" || cmd == "roll_backward";
+  if (known && wheelsReady()) {
+    Serial.println(F("ROLL"));
+    setFaceWithMode("walk", FACE_ANIM_LOOP);
+    // Straight: every wheel points forward. Turning: the STAND pose, wheels along the circle.
+    // In ServoName order: R1, R2, L1, L2, R4, R3, L3, L4.
+    const int straightPose[8] = {90, 90, 90, 90, 0, 180, 0, 180};
+    const int turnPose[8] = {135, 45, 45, 135, 0, 180, 0, 180};
+    const int* pose = turn ? turnPose : straightPose;
+    bool moved = false;
+    for (int i = 0; i < 8; i++) {
+      if (servoAngle[i] == pose[i]) continue;
+      setServoAngle(i, pose[i]);
+      moved = true;
+    }
+    if (moved) delayWithFace(300);
+    unsigned long start = millis();
+    while (currentCommand == cmd && wheelsRoll(direction, turn, start)) delayWithFace(20);
+    wheelsStop();
+    delayWithFace(400); // the wheels slow down before the legs move again
+    enterIdle();
+  }
+  if (currentCommand == cmd) currentCommand = "";
 }

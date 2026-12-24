@@ -16,13 +16,13 @@
 | 台座 | `Wheel-Deck` の代わりに `Wheel-Board-Carrier` |
 | 電源の順 | 電池、ヒューズ、SW、基板のBAT、基板のUBEC出力、UBEC |
 | GPIOとピン順 | 基板のREADMEに従う (下の「配線」の表は使わない) |
-| ファームウェア | [`firmware/wheel-board-firmware/`](../../../firmware/wheel-board-firmware/README.md) |
+| ファームウェア | [`firmware/wheel-board-firmware/`](../../../firmware/wheel-board-firmware/README.md)。本体側は [`WHEEL_BOARD` を `true`](../../../firmware/README.md#wheels-wheel-sesame) にする |
 
 ```
 2S LiPo ─ ヒューズ ─ SW ─ INA226 ─┬─ 5V 6A buck ─ MG90S x8、S2 Mini x2 (5V)
                                   └─ DRV8833 x2 (VM 直結) ─ N20 x4
 
-S2 Mini #1 (既存ファーム): サーボ x8、OLED、WiFi
+S2 Mini #1 (既存ファーム、WHEEL_BOARD true): サーボ x8、OLED、WiFi
     │ UART 3.3V
 S2 Mini #2 (新規ファーム): 車輪PWM x8、エンコーダ x4、IMU、INA226
 ```
@@ -68,7 +68,7 @@ S2 Mini #2 (新規ファーム): 車輪PWM x8、エンコーダ x4、IMU、INA22
 - 車軸は膝軸の41 mm下。接地点は標準の足先より10 mm下がる。車輪は外径34 mmまで。
 - 歩行の範囲では当たらないが、**脚をほぼ真上 (膝150度超、腰が前後寄りのとき) まで上げると、
   モータが上カバーに当たるおそれがある**。L3/R4を180、R3/L4を0にするポーズ (waveなど) は
-  車輪化後に制限する。
+  車輪化後に制限する。本体ファームウェアは `WHEEL_BOARD true` で膝を150度までに抑える。
 - 寸法は `hardware/cad/tools/wheel_foot.py` の先頭の定数。変更後は
   `bash hardware/cad/tools/run.sh hardware/cad/tools/wheel_foot.py` で再生成と干渉確認ができる。
 
